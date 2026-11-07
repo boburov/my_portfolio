@@ -140,9 +140,11 @@ export const projects = [
       "Web"
     ],
     "status": "Ishlamoqda",
-    "cover": "app/assets/projects/sevenedu/sevenedu.png",
+    "cover": "app/assets/projects/sevenedu/01-home.png",
     "images": [
-      "app/assets/projects/sevenedu/sevenedu.png"
+      "app/assets/projects/sevenedu/01-home.png",
+      "app/assets/projects/sevenedu/02-courses.png",
+      "app/assets/projects/sevenedu/03-speaking.png"
     ]
   },
   {
@@ -235,11 +237,14 @@ export const projects = [
       "Telegram bot",
       "Telegram Mini App"
     ],
-    "status": "Ishlab chiqilgan · rivojlantirilmoqda",
-    "cover": "app/assets/projects/lc-system/lc-system-landing.jpg",
+    "status": "Ishlamoqda",
+    "cover": "app/assets/projects/lc-system/01-dashboard.png",
     "images": [
-      "app/assets/projects/lc-system/lc-system-landing.jpg"
-    ]
+      "app/assets/projects/lc-system/01-dashboard.png",
+      "app/assets/projects/lc-system/02-finance.png",
+      "app/assets/projects/lc-system/03-analytics.png"
+    ],
+    "liveUrl": "https://markaz.nester.uz/owner/dashboard"
   },
   {
     "id": 6,

@@ -1,6 +1,8 @@
 import type { StaticImageData } from "next/image";
 
-import sevenedu from "../../assets/sevenedu.png";
+import sevenedu from "../../assets/projects/sevenedu/01-home.png";
+import seveneduCourses from "../../assets/projects/sevenedu/02-courses.png";
+import seveneduSpeaking from "../../assets/projects/sevenedu/03-speaking.png";
 import primeprint from "../../assets/primeprint.png";
 import dexfilm from "../../assets/dexfilm.png";
 import bayyinaAdmin from "../../assets/bayyina_admin.png";
@@ -15,7 +17,9 @@ import rosella from "../../assets/projects/rosella-flowers/rosella-home.png";
 import rosellaCatalog from "../../assets/projects/rosella-flowers/rosella-catalog.png";
 import learnstuff from "../../assets/projects/learnstuff/learnstuff-home.jpg";
 import learnstuffMolecules from "../../assets/projects/learnstuff/learnstuff-molecules.jpg";
-import lcSystem from "../../assets/projects/lc-system/lc-system-landing.jpg";
+import lcSystem from "../../assets/projects/lc-system/01-dashboard.png";
+import lcFinance from "../../assets/projects/lc-system/02-finance.png";
+import lcAnalytics from "../../assets/projects/lc-system/03-analytics.png";
 import alango from "../../assets/projects/alango/alango-home.jpg";
 import alangoLesson from "../../assets/projects/alango/alango-lesson.jpg";
 import pronunciation from "../../assets/projects/pronunciation-coach/pronunciation-coach.jpg";
@@ -108,7 +112,9 @@ export const projects: Project[] = [
     "slug": "sevenedu",
     "img": sevenedu,
     "images": [
-      sevenedu
+      sevenedu,
+      seveneduCourses,
+      seveneduSpeaking
     ],
     "projectName": "SevenEdu Web",
     "tagline": "Online education platform — 1.3k+ users, 1bn+ so'm in turnover",
@@ -229,7 +235,9 @@ export const projects: Project[] = [
     "slug": "lc-system",
     "img": lcSystem,
     "images": [
-      lcSystem
+      lcSystem,
+      lcFinance,
+      lcAnalytics
     ],
     "projectName": "LC System / Nester",
     "tagline": "Education-centre management: CRM, finance, payroll, branches and Telegram",
@@ -238,7 +246,7 @@ export const projects: Project[] = [
     "longDescription": "LC System, also presented as Nester, supports daily operations for education centres. Staff manage students, groups, timetables, attendance, payments, debt and salaries through role-based web panels. Separate administration tools provision centre-specific deployments and settings. Telegram bots and a Mini App support communication, reminders and access from chat. The codebase includes branch-scoped permissions, audit history, Excel workflows and AI-assisted reports.",
     "role": "Full-Stack Developer",
     "year": "2026",
-    "status": "Delivered",
+    "status": "Live",
     "featured": true,
     "features": [
       "Students, teachers, groups, courses, rooms and schedules",
@@ -279,7 +287,7 @@ export const projects: Project[] = [
     ],
     "type": "project",
     "gitHb": "",
-    "netlify": ""
+    "netlify": "https://markaz.nester.uz/owner/dashboard"
   },
   {
     "id": 6,

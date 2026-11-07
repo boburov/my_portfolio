@@ -13,11 +13,12 @@ LearnStuff’ning Andijondagi Nation AI xakatonida 1-o‘rin olgani muallif berg
 
 ## Skrinshotlar manbasi
 
-- SevenEdu Mobile: mobil loyiha ichidagi App Store uchun olingan haqiqiy ekranlar (`store/ios-screenshots/`).
-- SevenEdu Web, Bayyina, DexFilm, PrimePrint, Intela: portfolioda avvaldan mavjud skrinshotlar.
+- SevenEdu Mobile: mobil ilovaning joriy Flutter kodidan demo o‘quv ma’lumotlari bilan tayyorlangan yangi ekranlar. Eski App Store rasmlari almashtirilgan; asl mobil loyiha o‘zgartirilmagan.
+- SevenEdu Web: Chrome’dagi joriy hisobdan olingan yangi bosh sahifa, kurslar va speaking skrinshotlari.
+- Bayyina, DexFilm, PrimePrint, Intela: portfolioda avvaldan mavjud skrinshotlar.
 - Rosella: rosellaflowers.uz bosh sahifasi va katalogining brauzer skrinshotlari.
 - LearnStuff: learnstuff.uz bosh sahifasi va molekulalar sahnasining brauzer skrinshotlari.
-- LC System: lc-total loyihasining ochiq landing sahifasi mahalliy nusxasidan olingan; mijozlarning shaxsiy moliya ekranlari ishlatilmagan. Ochiq landing domeni tekshirilganda 522 qaytargani uchun unga liveUrl berilmagan.
+- LC System: foydalanuvchi ko‘rsatgan markaz.nester.uz tizimidagi demo hisobdan Chrome orqali olingan dashboard, moliya va analitika skrinshotlari. liveUrl shu tizimga yangilangan.
 - Alango: loyihaning Gitdagi mavjud prototip nusxasidan olingan; asl papkadagi fayllar o‘zgartirilmagan.
 - Pronunciation Coach: servisning haqiqiy web demo interfeysi. API modeli va mikrofon orqali baholash bu ishda ishga tushirilmagan.
 
