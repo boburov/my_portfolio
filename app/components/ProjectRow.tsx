@@ -28,7 +28,7 @@ export function FeaturedProject({ project, index }: { project: Project; index: n
             sizes="(max-width: 1024px) 100vw, 50vw"
             placeholder="blur"
             loading={index === 0 ? "eager" : "lazy"}
-            className="object-cover object-top transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+            className="object-contain object-top transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
           />
         </Link>
 
@@ -94,7 +94,7 @@ export function FeaturedProject({ project, index }: { project: Project; index: n
                 View live
               </a>
             )}
-            <a
+            {project.gitHb && <a
               href={project.gitHb}
               target="_blank"
               rel="noopener noreferrer"
@@ -102,7 +102,7 @@ export function FeaturedProject({ project, index }: { project: Project; index: n
             >
               <Github size={13} strokeWidth={1.75} aria-hidden="true" />
               GitHub
-            </a>
+            </a>}
           </div>
         </div>
       </div>

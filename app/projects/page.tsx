@@ -7,7 +7,7 @@ import { Reveal } from "../components/ui/Reveal";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Web, mobile and backend products built by Boburov Shukurillo — an online education platform, an education-centre ERP, a Flutter mobile app and Telegram automation.",
+    "Projects by Boburov Shukurillo: LearnStuff, SevenEdu web and mobile, LC System, Rosella Flowers, Telegram bots and AI services.",
   alternates: { canonical: "/projects" },
 };
 
@@ -20,10 +20,11 @@ export default function ProjectsPage() {
       <div className="container pt-16 md:pt-24">
         <Reveal>
           <p className="t-meta text-accent-ink">Projects</p>
-          <h1 className="t-display mt-4">Everything I&apos;ve shipped</h1>
+          <h1 className="t-display mt-4">Everything I&apos;ve built</h1>
           <p className="t-lead measure mt-6">
-            {projects.length} products, from a platform with 1.3k users to a two-day Telegram
-            bot. Each one lists the problem it solves, my role and the stack.
+            {projects.length} projects: web platforms, iOS and Android apps, startups,
+            Telegram automation and AI services. Each one lists the problem it solves,
+            my role and the stack.
           </p>
         </Reveal>
       </div>

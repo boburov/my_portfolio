@@ -1,3 +1,5 @@
+import { projects } from "./projects";
+
 /**
  * Single source of truth for every factual claim on the site.
  *
@@ -76,9 +78,9 @@ export const stats: Stat[] = [
     note: "Web, mobile and backend",
   },
   {
-    value: "6",
-    label: "Products shipped",
-    note: "4 live, 1 delivered, 1 in development",
+    value: String(projects.length),
+    label: "Projects built",
+    note: "Web, mobile, startups, bots and AI",
   },
   {
     value: "3.3k+",
@@ -100,6 +102,7 @@ export const about = {
   intro:
     "I'm a full-stack developer from Uzbekistan who builds production software end to end.",
   paragraphs: [
+    "My recent work includes LearnStuff, an Uzbek-language 3D, VR and AI education startup. Our team won first place at the Andijan Nation AI hackathon with it. I also build LC System / Nester for education-centre operations, Rosella Flowers for online bouquet ordering, and a Python pronunciation-scoring service.",
     "That means the whole stack: the database schema, the API and business logic on top of it, and the interface people actually use. Most of my experience comes from shipping and then maintaining real systems rather than from tutorials. Sevenedu, an online course platform, has been my main engagement for over a year: authentication, payments, video delivery, the quiz engine, the admin panel and the Flutter mobile client. Bayyina ERP put me in charge of a three-role system — admin, teacher, student — covering finance, attendance and reporting for an education centre.",
     "On the frontend I work in React, Next.js and TypeScript, with Tailwind CSS for styling. On the backend it's Node.js and NestJS, PostgreSQL modelled through Prisma, JWT-based authentication and REST APIs. For mobile I use Flutter and Dart, which lets one codebase serve iOS and Android. I deploy on Linux servers and Vercel, with Docker where it earns its place.",
     "The problems I enjoy most are the ones with a measurable answer. On Sevenedu, video delivery through AWS S3 and a CDN pushed the monthly bill from $100 to $500; moving the library to a cheaper provider brought that line to zero and made playback faster for users at the same time. That kind of constraint — cost, latency, a load the current design won't survive — is where I do my best work.",
@@ -127,6 +130,20 @@ export type Experience = {
 
 export const experience: Experience[] = [
   {
+    role: "Full-Stack Developer · Team project",
+    org: "LearnStuff",
+    period: "2026",
+    location: "Uzbekistan",
+    summary:
+      "An Uzbek-language education startup with interactive science models, browser simulations, VR experiences and a contextual AI teacher.",
+    highlights: [
+      "Our team won first place at the Andijan Nation AI hackathon with LearnStuff.",
+      "The platform covers chemistry, biology, physics, electronics and history through interactive learning experiences.",
+    ],
+    stack: ["React", "TypeScript", "Three.js", "React Three Fiber", "WebXR", "Express"],
+    href: "https://learnstuff.uz/",
+  },
+  {
     role: "Full-Stack Developer (Lead)",
     org: "Sevenedu",
     period: "2025 — Present",
@@ -138,7 +155,7 @@ export const experience: Experience[] = [
       "Integrated Click and Payme so students can pay for courses directly in the product.",
       "Cut monthly video-hosting spend from $500 to zero by migrating the library off AWS S3 to a cheaper provider — and improved delivery speed for users in the process.",
       "Added Redis caching to carry a load of 1k+ concurrent active users.",
-      "Extended the platform to iOS and Android with a single Flutter codebase, including offline lesson storage and FCM push notifications.",
+      "Published the Flutter mobile client on App Store and Google Play, with cached learning data and Firebase push notifications.",
     ],
     stack: ["Next.js", "NestJS", "PostgreSQL", "Redis", "AWS S3", "Flutter", "Tailwind CSS"],
     href: "https://sevenedu.org",

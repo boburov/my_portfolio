@@ -73,7 +73,19 @@ export default async function ProjectPage({ params }: Params) {
                   <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
                 </a>
               )}
-              <a
+              {project.playStoreUrl && (
+                <a href={project.playStoreUrl} target="_blank" rel="noopener noreferrer" className="btn btn-accent h-10 text-[13px]">
+                  Google Play
+                  <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
+                </a>
+              )}
+              {project.appStoreUrl && (
+                <a href={project.appStoreUrl} target="_blank" rel="noopener noreferrer" className="btn btn-outline h-10 text-[13px]">
+                  App Store
+                  <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
+                </a>
+              )}
+              {project.gitHb && <a
                 href={project.gitHb}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -81,7 +93,7 @@ export default async function ProjectPage({ params }: Params) {
               >
                 <Github size={14} strokeWidth={1.75} aria-hidden="true" />
                 GitHub
-              </a>
+              </a>}
             </div>
           </div>
         </div>
@@ -103,10 +115,10 @@ export default async function ProjectPage({ params }: Params) {
             <dt className="t-meta">Year</dt>
             <dd className="mt-2 text-[15px] font-medium">{project.year}</dd>
           </div>
-          <div>
+          {project.duration && <div>
             <dt className="t-meta">Duration</dt>
             <dd className="mt-2 text-[15px] font-medium">{project.duration}</dd>
-          </div>
+          </div>}
           <div>
             <dt className="t-meta">Stack</dt>
             <dd className="mt-2 flex flex-wrap gap-x-2 gap-y-1 text-[15px]">

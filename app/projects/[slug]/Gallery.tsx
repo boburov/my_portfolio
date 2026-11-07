@@ -11,6 +11,7 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
 export function Gallery({ images, name }: { images: StaticImageData[]; name: string }) {
   const [active, setActive] = useState(0);
   const [lightbox, setLightbox] = useState(false);
+  const portrait = images[active].height > images[active].width;
 
   const step = useCallback(
     (delta: number) => setActive((i) => (i + delta + images.length) % images.length),
@@ -39,7 +40,8 @@ export function Gallery({ images, name }: { images: StaticImageData[]; name: str
           type="button"
           onClick={() => setLightbox(true)}
           aria-label={`Enlarge ${name} screenshot ${active + 1} of ${images.length}`}
-          className="group relative block aspect-[16/9] w-full cursor-zoom-in overflow-hidden rounded-md border border-line bg-bg-subtle"
+          className={`group relative block w-full cursor-zoom-in overflow-hidden rounded-md border border-line bg-bg-subtle ${portrait ? "mx-auto max-w-sm" : "aspect-[16/9]"}`}
+          style={portrait ? { aspectRatio: `${images[active].width} / ${images[active].height}` } : undefined}
         >
           <Image
             src={images[active]}
@@ -48,7 +50,7 @@ export function Gallery({ images, name }: { images: StaticImageData[]; name: str
             priority
             sizes="(max-width: 1160px) 100vw, 1080px"
             placeholder="blur"
-            className="object-cover object-top"
+            className="object-contain object-top"
           />
         </button>
 
@@ -70,7 +72,7 @@ export function Gallery({ images, name }: { images: StaticImageData[]; name: str
                   alt=""
                   fill
                   sizes="96px"
-                  className={`object-cover object-top transition-opacity ${
+                  className={`object-contain object-top transition-opacity ${
                     active === i ? "opacity-100" : "opacity-60"
                   }`}
                 />

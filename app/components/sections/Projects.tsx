@@ -13,7 +13,7 @@ export function Projects() {
       index="03"
       label="Projects"
       title="Selected projects"
-      intro="Six products shipped. The three below carry the most architecture and the most real users — the rest are smaller but complete."
+      intro={`${projects.length} projects across web, mobile, automation and AI — including a first-place hackathon startup and an app published on both mobile stores.`}
     >
       <div className="space-y-16 md:space-y-24">
         {featured.map((project, i) => (
