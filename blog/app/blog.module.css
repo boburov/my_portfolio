@@ -1,0 +1,684 @@
+/* One centered column, grayscale, compact — the same rhythm as boburov.uz. */
+
+.page {
+  padding-block: 1.5rem 2rem;
+}
+
+@media (min-width: 640px) {
+  .page {
+    padding-top: 3rem;
+  }
+}
+
+/* ---------- Header ---------- */
+
+.header {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.75rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.brand img {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  object-fit: cover;
+  filter: grayscale(1);
+}
+
+.brand h1,
+.brand .name {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.brand .name {
+  color: var(--fg);
+}
+
+.brand p {
+  margin-top: 0.125rem;
+  font-size: 0.8125rem;
+  color: var(--fg-muted);
+}
+
+.actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5rem;
+  align-self: flex-end;
+}
+
+@media (min-width: 640px) {
+  .header {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .brand {
+    gap: 1.25rem;
+  }
+
+  .brand img {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+
+  .brand h1,
+  .brand .name {
+    font-size: 1.5rem;
+  }
+
+  .actions {
+    align-self: auto;
+  }
+}
+
+.lead {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--fg-muted);
+}
+
+/* ---------- Blocks ---------- */
+
+.block {
+  margin-top: 2.25rem;
+}
+
+@media (min-width: 640px) {
+  .block {
+    margin-top: 3rem;
+  }
+}
+
+.blockHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.blockHead > span {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--fg-faint);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--fg-faint);
+  transition: color 160ms ease;
+}
+
+.back:hover {
+  color: var(--fg);
+}
+
+.status,
+.notice {
+  padding: 1rem 0;
+  font-size: 0.875rem;
+  color: var(--fg-muted);
+}
+
+.notice button {
+  color: var(--fg);
+}
+
+/* ---------- Feed ---------- */
+
+.feed {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.card {
+  display: grid;
+  gap: 0.875rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--bg);
+  transition: border-color 200ms ease, background-color 220ms ease;
+}
+
+@media (min-width: 640px) {
+  .card {
+    padding: 1.25rem 1.375rem;
+  }
+}
+
+.card:not(.detailCard):hover {
+  border-color: var(--line-strong);
+}
+
+.detailCard {
+  gap: 1.25rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 1.75rem;
+}
+
+.postTitle {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+
+.postTitle a {
+  transition: color 160ms ease;
+}
+
+.postTitle a:hover {
+  color: var(--fg-muted);
+}
+
+.detailCard .postTitle {
+  font-size: clamp(1.625rem, 1.3rem + 1.5vw, 2.125rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.body {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--fg-muted);
+}
+
+.detailCard .body {
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+/* ---------- Engagement ---------- */
+
+.engagement {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--line);
+}
+
+.reactions,
+.postLinks,
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.postLinks {
+  margin-inline-start: auto;
+}
+
+.reactions button,
+.commentToggle,
+.readPost,
+.controls button:not(:global(.btn)) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  height: 2rem;
+  padding-inline: 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 0.375rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--fg-muted);
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.reactions button {
+  border-color: var(--line);
+}
+
+.reactions button:hover,
+.commentToggle:hover,
+.readPost:hover,
+.controls button:not(:global(.btn)):hover {
+  background: var(--bg-subtle);
+  color: var(--fg);
+}
+
+.reactions button[aria-pressed="true"] {
+  border-color: var(--fg);
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.readPost {
+  color: var(--fg);
+}
+
+/* Feed cards on phones: one compact row. Empty reactions stay on the post page. */
+@media (max-width: 479px) {
+  .card:not(.detailCard) .reactions button[data-empty]:not([aria-pressed="true"]) {
+    display: none;
+  }
+
+  .card:not(.detailCard) .wordy {
+    display: none;
+  }
+}
+
+/* Like the portfolio folders: grayscale in the feed, colour on hover. */
+.card:not(.detailCard) .photo {
+  filter: grayscale(1);
+  transition: filter 420ms ease;
+}
+
+.card:not(.detailCard):hover .photo {
+  filter: none;
+}
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+/* ---------- Formatted posts ---------- */
+
+.formattedBody {
+  display: grid;
+  gap: 0.875rem;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--fg-muted);
+  overflow-wrap: anywhere;
+}
+
+.formattedBody :is(h2, h3, h4, h5, h6) {
+  margin-top: 0.5rem;
+  color: var(--fg);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.formattedBody strong {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.formattedBody a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.2em;
+}
+
+.formattedBody a:hover {
+  text-decoration-color: currentColor;
+}
+
+.formattedBody code {
+  padding: 0.1em 0.35em;
+  border-radius: 0.25rem;
+  background: var(--bg-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+
+.formattedBody :is(ul, ol) {
+  padding-inline-start: 1.25rem;
+}
+
+.formattedBody ul {
+  list-style: disc;
+}
+
+.formattedBody ol {
+  list-style: decimal;
+}
+
+.formattedBody li::marker {
+  color: var(--fg-faint);
+}
+
+/* ---------- Gallery ---------- */
+
+.gallery {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.photo {
+  width: 100%;
+  height: auto;
+  max-height: 34rem;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  border-radius: 0.375rem;
+  background: var(--bg-subtle);
+}
+
+.gallery:has(.galleryControls) .photo {
+  aspect-ratio: 3 / 2;
+}
+
+.galleryControls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--fg-faint);
+}
+
+.galleryControls :global(.btn) {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border-radius: 999px;
+}
+
+/* ---------- Editor and forms ---------- */
+
+.editor {
+  display: grid;
+  gap: 0.875rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.5rem;
+  background: var(--bg-subtle);
+}
+
+@media (min-width: 640px) {
+  .editor {
+    padding: 1.25rem;
+  }
+}
+
+.editor label,
+.linkEditor label {
+  display: grid;
+  gap: 0.375rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+}
+
+.editor :is(textarea, input:not([type="file"])) {
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.375rem;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  letter-spacing: normal;
+  text-transform: none;
+  line-height: 1.6;
+  transition: border-color 160ms ease;
+}
+
+.editor textarea {
+  resize: vertical;
+}
+
+.editor :is(textarea, input):focus {
+  border-color: var(--fg-faint);
+  outline: none;
+}
+
+.editor ::placeholder {
+  color: var(--fg-faint);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  width: fit-content;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.375rem;
+}
+
+.toolbar button {
+  height: 2rem;
+  padding-inline: 0.75rem;
+  border-inline-end: 1px solid var(--line-strong);
+  background: var(--bg);
+  font-size: 0.75rem;
+  color: var(--fg-muted);
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.toolbar button:last-child {
+  border-inline-end: 0;
+}
+
+.toolbar button:hover,
+.toolbar button[aria-pressed="true"] {
+  background: var(--bg-subtle);
+  color: var(--fg);
+}
+
+.linkEditor {
+  display: grid;
+  gap: 0.625rem;
+}
+
+.imageList {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0.375rem;
+}
+
+.imageList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.375rem 0.375rem 0.375rem 0.75rem;
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--fg-muted);
+}
+
+.imageList li + li {
+  border-top: 1px solid var(--line);
+}
+
+.imageList li span {
+  overflow-wrap: anywhere;
+}
+
+.imageList button {
+  height: 1.75rem;
+  padding-inline: 0.5rem;
+  border-radius: 0.25rem;
+  cursor: pointer;
+}
+
+.imageList button:hover {
+  background: var(--bg-subtle);
+  color: var(--fg);
+}
+
+.upload input {
+  max-width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--fg-muted);
+}
+
+.upload input::file-selector-button {
+  height: 2rem;
+  margin-inline-end: 0.75rem;
+  padding-inline: 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.375rem;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.upload small {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.editor .controls,
+.comments .controls {
+  justify-content: flex-end;
+}
+
+/* ---------- Comments ---------- */
+
+.comments {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+  margin-top: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 1rem;
+}
+
+.comments h2 {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+}
+
+.comments > p {
+  font-size: 0.875rem;
+  color: var(--fg-muted);
+}
+
+.comments > p button {
+  color: var(--fg);
+}
+
+.commentList {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+
+.comment {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.75rem 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.comment + .comment {
+  border-top: 1px solid var(--line);
+}
+
+.comment strong {
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.comment .body {
+  font-size: 0.875rem;
+}
+
+.comment .controls {
+  justify-content: flex-start;
+  margin-inline-start: -0.5rem;
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 1rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--fg-faint);
+}
+
+.footer nav {
+  display: flex;
+  gap: 1rem;
+}
+
+.footer a:hover {
+  color: var(--fg);
+}
+
+@media (min-width: 640px) {
+  .footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}

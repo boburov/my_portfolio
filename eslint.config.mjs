@@ -10,6 +10,8 @@ const compat = new FlatCompat({
 });
 
 const eslintConfig = [
+  // The blog is its own Next.js app with its own lint config.
+  { ignores: ["blog/**"] },
   ...compat.extends("next/core-web-vitals", "next/typescript"),
   {
     rules: {
