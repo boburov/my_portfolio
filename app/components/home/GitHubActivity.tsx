@@ -9,7 +9,7 @@ const TOP = 16; // room for month labels
 const LEFT = 26; // room for weekday labels
 
 /* Five steps of gray, from "nothing" to "a lot". */
-const SHADES = ["#161616", "#2f2f2f", "#555555", "#8f8f8f", "#e5e5e5"];
+const SHADES = ["var(--gh-0)", "var(--gh-1)", "var(--gh-2)", "var(--gh-3)", "var(--gh-4)"];
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -98,7 +98,7 @@ export async function GitHubActivity() {
           }
         >
           {monthLabels.map((m) => (
-            <text key={`${m.label}-${m.x}`} x={m.x} y={10} fontSize={9} fill="#757575" fontFamily="var(--font-mono)">
+            <text key={`${m.label}-${m.x}`} x={m.x} y={10} fontSize={9} style={{ fill: "var(--fg-faint)", fontFamily: "var(--font-mono)" }}>
               {m.label}
             </text>
           ))}
@@ -112,8 +112,7 @@ export async function GitHubActivity() {
               x={0}
               y={TOP + (row as number) * STEP + CELL - 1.5}
               fontSize={9}
-              fill="#757575"
-              fontFamily="var(--font-mono)"
+              style={{ fill: "var(--fg-faint)", fontFamily: "var(--font-mono)" }}
             >
               {label}
             </text>
@@ -129,7 +128,7 @@ export async function GitHubActivity() {
                   width={CELL}
                   height={CELL}
                   rx={2}
-                  fill={SHADES[day.level]}
+                  style={{ fill: SHADES[day.level] }}
                 >
                   <title>
                     {`${day.count} contribution${day.count === 1 ? "" : "s"} on ${day.date}`}

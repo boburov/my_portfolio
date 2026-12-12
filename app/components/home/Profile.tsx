@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Download, Mail, Phone } from "lucide-react";
 
 import { contact, profile } from "../../data/site";
+import { ThemeToggle } from "../theme/ThemeToggle";
 import { TechGlyph } from "../ui/TechGlyph";
 
 const links = [
@@ -34,28 +35,31 @@ const links = [
 export function Profile() {
   return (
     <header className="flex flex-col gap-8">
-      <div className="flex items-center gap-5">
-        <Image
-          src={profile.avatar}
-          alt={profile.name}
-          width={72}
-          height={72}
-          priority
-          className="h-[72px] w-[72px] rounded-full border border-line-strong object-cover grayscale"
-        />
-        <div className="min-w-0">
-          <h1 className="text-[26px] font-semibold leading-tight tracking-[-0.02em] sm:text-[30px]">
-            {profile.name}
-          </h1>
-          <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-fg-muted">
-            {profile.role}
-            <span aria-hidden="true" className="hidden text-fg-faint sm:inline">·</span>
-            <span className="inline-flex items-center gap-1.5">
-              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-positive" />
-              {profile.availability}
-            </span>
-          </p>
+      <div className="flex flex-col-reverse gap-5 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+        <div className="flex min-w-0 items-center gap-5">
+          <Image
+            src={profile.avatar}
+            alt={profile.name}
+            width={72}
+            height={72}
+            priority
+            className="h-[72px] w-[72px] rounded-full border border-line-strong object-cover grayscale"
+          />
+          <div className="min-w-0">
+            <h1 className="text-[26px] font-semibold leading-tight tracking-[-0.02em] sm:text-[30px]">
+              {profile.name}
+            </h1>
+            <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-fg-muted">
+              {profile.role}
+              <span aria-hidden="true" className="hidden text-fg-faint sm:inline">·</span>
+              <span className="inline-flex items-center gap-1.5">
+                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-positive" />
+                {profile.availability}
+              </span>
+            </p>
+          </div>
         </div>
+        <ThemeToggle className="shrink-0 self-end sm:self-auto" />
       </div>
 
       <p className="text-[15px] leading-relaxed text-fg-muted">{profile.headline}</p>

@@ -3,6 +3,8 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 
 import "./style/globals.css";
 import { Footer } from "./components/Footer";
+import { ThemeProvider } from "./components/theme/ThemeProvider";
+import { ThemeScript } from "./components/theme/ThemeScript";
 import { contact, profile } from "./data/site";
 
 const sans = Inter({
@@ -83,8 +85,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0a",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+  ],
 };
 
 /** Person schema so search engines read this as an engineer's profile. */
@@ -129,13 +133,16 @@ gtag('js', new Date());
 gtag('config', '${GOOGLE_TAG_ID}');`,
           }}
         />
+        <ThemeScript />
       </head>
       <body>
-        <a href="#main" className="skip-link">
-          Skip to content
-        </a>
-        <main id="main">{children}</main>
-        <Footer />
+        <ThemeProvider>
+          <a href="#main" className="skip-link">
+            Skip to content
+          </a>
+          <main id="main">{children}</main>
+          <Footer />
+        </ThemeProvider>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
