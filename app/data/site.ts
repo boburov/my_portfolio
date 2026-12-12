@@ -287,6 +287,8 @@ export const stackGroups: StackGroup[] = [
       { name: "REST APIs", note: "Design and integration" },
       { name: "JWT Auth", icon: "jwt", note: "Access + refresh tokens" },
       { name: "Python", icon: "python", note: "Automation scripts" },
+      { name: "FastAPI", icon: "fastapi", note: "Pronunciation scoring API" },
+      { name: "Telegraf", icon: "telegram", note: "Telegram bot framework" },
     ],
   },
   {
@@ -304,6 +306,30 @@ export const stackGroups: StackGroup[] = [
     items: [
       { name: "Flutter", icon: "flutter", note: "iOS + Android" },
       { name: "Dart", icon: "dart" },
+      { name: "Firebase", icon: "firebase", note: "Push notifications (FCM)" },
+      { name: "SQLite", icon: "sqlite", note: "Offline storage" },
+      { name: "Drift", note: "Local database for Flutter" },
+    ],
+  },
+  {
+    title: "AI & ML",
+    items: [
+      { name: "AI chat integration", note: "LLM-backed bot replies" },
+      { name: "AI teacher", note: "Contextual explanations in LearnStuff" },
+      { name: "AI-assisted reports", note: "Operational reports in LC System" },
+      { name: "PyTorch", icon: "pytorch" },
+      { name: "Transformers", icon: "huggingface", note: "Hugging Face" },
+      { name: "wav2vec2", note: "Speech and phoneme recognition" },
+      { name: "Pronunciation scoring", note: "wav2vec2 + espeak-ng" },
+      { name: "FFmpeg", icon: "ffmpeg", note: "Audio normalisation" },
+    ],
+  },
+  {
+    title: "3D & XR",
+    items: [
+      { name: "Three.js", icon: "threejs" },
+      { name: "React Three Fiber", note: "3D scenes in React" },
+      { name: "WebXR", note: "VR in the browser" },
     ],
   },
   {
@@ -312,7 +338,7 @@ export const stackGroups: StackGroup[] = [
       { name: "Docker", icon: "docker" },
       { name: "Linux", icon: "linux", note: "VPS deployment" },
       { name: "Nginx", icon: "nginx" },
-      { name: "AWS", note: "S3, storage migration" },
+      { name: "AWS S3", note: "S3, storage migration" },
       { name: "Vercel", icon: "vercel" },
       { name: "CI basics" },
     ],
@@ -325,7 +351,9 @@ export const stackGroups: StackGroup[] = [
       { name: "Figma", icon: "figma" },
       { name: "Telegram Bot API", icon: "telegram", note: "Telegraf" },
       { name: "Playwright", note: "End-to-end testing" },
-      { name: "AI chat integration", note: "LLM-backed bot replies" },
+      { name: "Click & Payme", note: "Payment integration" },
+      { name: "YouTube API", icon: "youtube", note: "Embedded player" },
+      { name: "OBS", icon: "obs", note: "Screen recording" },
     ],
   },
 ];
