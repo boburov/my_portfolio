@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, Github } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from "lucide-react";
 
 import { getProjectBySlug, projects, techLabel } from "../../data/projects";
 import { Reveal } from "../../components/ui/Reveal";
@@ -37,200 +37,166 @@ export default async function ProjectPage({ params }: Params) {
   const project = getProjectBySlug(slug);
   if (!project) notFound();
 
-  const related = projects.filter((p) => p.slug !== project.slug).slice(0, 3);
+
+  const index = projects.findIndex((p) => p.slug === project.slug);
+  const next = projects[(index + 1) % projects.length];
+
+  const links = [
+    project.netlify && { label: "Live site", href: project.netlify },
+    project.playStoreUrl && { label: "Google Play", href: project.playStoreUrl },
+    project.appStoreUrl && { label: "App Store", href: project.appStoreUrl },
+    project.gitHb && { label: "GitHub", href: project.gitHb },
+  ].filter(Boolean) as { label: string; href: string }[];
+
+  const facts = [
+    { label: "Year", value: project.year },
+    ...(project.duration ? [{ label: "Duration", value: project.duration }] : []),
+    ...project.results.map((r) => ({ label: r.label, value: r.value })),
+  ];
 
   return (
-    <article className="pb-8">
-      {/* Header */}
-      <div className="container pt-12 md:pt-16">
-        <Link
-          href="/#projects"
-          className="link-underline t-mono inline-flex items-center gap-2 text-fg-muted transition-colors hover:text-accent-ink"
-        >
-          <ArrowLeft size={14} strokeWidth={1.75} aria-hidden="true" />
-          All projects
-        </Link>
+    <article className="container pt-10 pb-16 sm:pt-14">
+      {/* Path bar: reads like the folder you just opened */}
+      <nav aria-label="Breadcrumb" className="flex items-center justify-between gap-4">
+        <ol className="t-mono flex min-w-0 items-center gap-1.5 text-[12px] text-fg-faint">
+          <li>
+            <Link href="/#projects" className="inline-flex items-center gap-1.5 transition-colors hover:text-fg">
+              <ArrowLeft size={13} strokeWidth={1.75} aria-hidden="true" />
+              ~/projects
+            </Link>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li className="truncate text-fg" aria-current="page">
+            {project.slug}
+          </li>
+        </ol>
+        <StatusBadge status={project.status} />
+      </nav>
 
-        <div className="mt-10 grid gap-10 md:grid-cols-[7rem_minmax(0,1fr)] md:gap-12 lg:grid-cols-[10rem_minmax(0,1fr)]">
-          <div className="md:pt-2">
-            <StatusBadge status={project.status} />
-          </div>
+      <header className="mt-10">
+        <p className="t-meta">{project.role}</p>
+        <h1 className="mt-3 text-[34px] font-semibold leading-[1.08] tracking-[-0.03em] sm:text-[44px]">
+          {project.projectName}
+        </h1>
+        <p className="mt-4 text-[16px] leading-relaxed text-fg-muted">{project.tagline}</p>
 
-          <div>
-            <p className="t-meta text-accent-ink">{project.role}</p>
-            <h1 className="t-display mt-4">{project.projectName}</h1>
-            <p className="t-lead measure mt-6">{project.tagline}</p>
-
-            <div className="mt-9 flex flex-wrap items-center gap-3">
-              {project.netlify && (
-                <a
-                  href={project.netlify}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-accent h-10 text-[13px]"
-                >
-                  View live
-                  <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
-                </a>
-              )}
-              {project.playStoreUrl && (
-                <a href={project.playStoreUrl} target="_blank" rel="noopener noreferrer" className="btn btn-accent h-10 text-[13px]">
-                  Google Play
-                  <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
-                </a>
-              )}
-              {project.appStoreUrl && (
-                <a href={project.appStoreUrl} target="_blank" rel="noopener noreferrer" className="btn btn-outline h-10 text-[13px]">
-                  App Store
-                  <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
-                </a>
-              )}
-              {project.gitHb && <a
-                href={project.gitHb}
+        {links.length > 0 && (
+          <div className="mt-7 flex flex-wrap gap-2">
+            {links.map((link, i) => (
+              <a
+                key={link.href}
+                href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-outline h-10 text-[13px]"
+                className={`btn h-9 px-3.5 text-[13px] ${i === 0 ? "btn-accent" : "btn-outline"}`}
               >
-                <Github size={14} strokeWidth={1.75} aria-hidden="true" />
-                GitHub
-              </a>}
-            </div>
+                {link.label === "GitHub" && <Github size={14} strokeWidth={1.75} aria-hidden="true" />}
+                {link.label}
+                {link.label !== "GitHub" && (
+                  <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
+                )}
+              </a>
+            ))}
           </div>
-        </div>
-      </div>
+        )}
+      </header>
 
-      {/* Gallery */}
-      <div className="container mt-14 md:mt-20">
+      <div className="mt-10">
         <Gallery images={project.images} name={project.projectName} />
       </div>
 
-      {/* Facts */}
-      <div className="container mt-14 md:mt-20">
-        <dl className="grid grid-cols-2 gap-y-8 border-y border-line py-8 md:grid-cols-4">
-          <div>
-            <dt className="t-meta">Role</dt>
-            <dd className="mt-2 text-[15px] font-medium">{project.role}</dd>
+      {/* Facts and results as one grid */}
+      <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-4">
+        {facts.map((fact) => (
+          <div key={fact.label} className="flex flex-col-reverse justify-end bg-bg px-4 py-3.5">
+            <dt className="t-mono mt-1 text-[11px] leading-snug text-fg-faint">{fact.label}</dt>
+            <dd className="text-[17px] font-semibold tracking-[-0.01em]">{fact.value}</dd>
           </div>
-          <div>
-            <dt className="t-meta">Year</dt>
-            <dd className="mt-2 text-[15px] font-medium">{project.year}</dd>
-          </div>
-          {project.duration && <div>
-            <dt className="t-meta">Duration</dt>
-            <dd className="mt-2 text-[15px] font-medium">{project.duration}</dd>
-          </div>}
-          <div>
-            <dt className="t-meta">Stack</dt>
-            <dd className="mt-2 flex flex-wrap gap-x-2 gap-y-1 text-[15px]">
-              {project.usingLanguage.map((tech) => (
-                <span key={tech} className="t-mono text-fg-muted">
-                  {techLabel(tech)}
-                </span>
+        ))}
+        {/* Pad the last row so no empty gray cell shows through. */}
+        {Array.from({ length: (4 - (facts.length % 4)) % 4 }).map((_, i) => (
+          <div
+            key={`pad-${i}`}
+            aria-hidden="true"
+            className={`bg-bg ${i < facts.length % 2 ? "" : "hidden sm:block"}`}
+          />
+        ))}
+      </dl>
+
+      <div className="mt-4 flex flex-wrap gap-1.5">
+        {project.usingLanguage.map((tech) => (
+          <span
+            key={tech}
+            className="t-mono rounded border border-line bg-bg-subtle px-2 py-0.5 text-[11.5px] text-fg-muted"
+          >
+            {techLabel(tech)}
+          </span>
+        ))}
+      </div>
+
+      <div className="mt-14 space-y-12">
+        <Reveal>
+          <h2 className="t-meta">The problem</h2>
+          <p className="mt-4 text-[16px] leading-relaxed">{project.problem}</p>
+        </Reveal>
+
+        <Reveal>
+          <h2 className="t-meta">Overview</h2>
+          <p className="mt-4 text-[15px] leading-[1.75] text-fg-muted">{project.longDescription}</p>
+        </Reveal>
+
+        {project.features.length > 0 && (
+          <Reveal>
+            <h2 className="t-meta">What it does</h2>
+            <ul className="mt-5 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2">
+              {project.features.map((feature, i) => (
+                <li key={i} className="flex gap-3 bg-bg px-4 py-3 text-[14px] leading-relaxed text-fg-muted">
+                  <span className="t-mono text-[11px] leading-[2] text-fg-faint">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  {feature}
+                </li>
               ))}
-            </dd>
-          </div>
-        </dl>
-      </div>
+              {project.features.length % 2 === 1 && (
+                <li aria-hidden="true" className="hidden bg-bg sm:block" />
+              )}
+            </ul>
+          </Reveal>
+        )}
 
-      {/* Body */}
-      <div className="container mt-14 md:mt-20">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-16">
-          <div>
-            <Reveal>
-              <h2 className="t-meta">The problem</h2>
-              <p className="measure mt-4 text-[17px] leading-relaxed">{project.problem}</p>
-            </Reveal>
-
-            <Reveal className="mt-12">
-              <h2 className="t-meta">Overview</h2>
-              <p className="t-body measure mt-4">{project.longDescription}</p>
-            </Reveal>
-
-            {project.features.length > 0 && (
-              <Reveal className="mt-12">
-                <h2 className="t-meta">What it does</h2>
-                <ul className="mt-5 space-y-3">
-                  {project.features.map((feature, i) => (
-                    <li
-                      key={i}
-                      className="flex gap-3 text-[15px] leading-relaxed text-fg-muted"
-                    >
-                      <span aria-hidden="true" className="mt-[0.6em] h-px w-3 shrink-0 bg-accent" />
-                      <span className="max-w-[65ch]">{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-            )}
-
-            {project.challenges.length > 0 && (
-              <Reveal className="mt-12">
-                <h2 className="t-meta">Challenges and solutions</h2>
-                <ul className="mt-5 space-y-5">
-                  {project.challenges.map((challenge, i) => (
-                    <li
-                      key={i}
-                      className="measure border-l-2 border-line pl-5 text-[15px] leading-relaxed text-fg-muted"
-                    >
-                      {challenge}
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-            )}
-          </div>
-
-          {project.results.length > 0 && (
-            <Reveal delay={80} className="lg:pt-1">
-              <h2 className="t-meta">Results</h2>
-              <dl className="mt-5">
-                {project.results.map((result) => (
-                  <div
-                    key={result.label}
-                    className="flex flex-col-reverse border-t border-line py-4"
-                  >
-                    <dt className="t-mono mt-1 text-fg-faint">{result.label}</dt>
-                    <dd className="text-[20px] font-semibold tracking-[-0.02em] text-accent-ink">
-                      {result.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </Reveal>
-          )}
-        </div>
-      </div>
-
-      {/* Related */}
-      {related.length > 0 && (
-        <div className="container mt-24 md:mt-32">
-          <div className="border-t border-line pt-10">
-            <h2 className="t-meta mb-6">Other projects</h2>
-            <ul className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
-              {related.map((item) => (
-                <li key={item.slug} className="border-t border-line">
-                  <Link href={`/projects/${item.slug}`} className="group block py-5">
-                    <div className="flex items-center gap-3">
-                      <h3 className="text-[16px] font-semibold transition-colors group-hover:text-accent-ink">
-                        {item.projectName}
-                      </h3>
-                      <ArrowUpRight
-                        size={14}
-                        strokeWidth={1.75}
-                        aria-hidden="true"
-                        className="text-fg-faint transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      />
-                    </div>
-                    <p className="mt-2 text-[14px] leading-relaxed text-fg-muted">
-                      {item.tagline}
-                    </p>
-                  </Link>
+        {project.challenges.length > 0 && (
+          <Reveal>
+            <h2 className="t-meta">Challenges and solutions</h2>
+            <ul className="mt-5 space-y-4">
+              {project.challenges.map((challenge, i) => (
+                <li
+                  key={i}
+                  className="border-l-2 border-line-strong pl-4 text-[15px] leading-relaxed text-fg-muted"
+                >
+                  {challenge}
                 </li>
               ))}
             </ul>
-          </div>
-        </div>
-      )}
+          </Reveal>
+        )}
+      </div>
+
+      {/* Next folder */}
+      <Link
+        href={`/projects/${next.slug}`}
+        className="group mt-16 flex items-center justify-between gap-4 rounded-lg border border-line bg-bg-subtle px-5 py-4 transition-colors hover:border-line-strong"
+      >
+        <span className="min-w-0">
+          <span className="t-meta">Next project</span>
+          <span className="mt-1 block truncate text-[16px] font-semibold">{next.projectName}</span>
+        </span>
+        <ArrowRight
+          size={16}
+          strokeWidth={1.75}
+          aria-hidden="true"
+          className="shrink-0 text-fg-faint transition-transform group-hover:translate-x-0.5 group-hover:text-fg"
+        />
+      </Link>
     </article>
   );
 }

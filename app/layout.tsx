@@ -2,10 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 
 import "./style/globals.css";
-import { Navbar } from "./components/Navbar";
 import { Footer } from "./components/Footer";
-import { ThemeProvider } from "./components/theme/ThemeProvider";
-import { ThemeScript } from "./components/theme/ThemeScript";
 import { contact, profile } from "./data/site";
 
 const sans = Inter({
@@ -86,10 +83,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fcfbfa" },
-    { media: "(prefers-color-scheme: dark)", color: "#0d0d0f" },
-  ],
+  themeColor: "#0a0a0a",
+  colorScheme: "dark",
 };
 
 /** Person schema so search engines read this as an engineer's profile. */
@@ -122,7 +117,7 @@ const personSchema = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`dark ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         {/* Google tag (gtag.js) — must sit right after <head>, only once per page. */}
         <script async src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_TAG_ID}`} />
@@ -134,17 +129,13 @@ gtag('js', new Date());
 gtag('config', '${GOOGLE_TAG_ID}');`,
           }}
         />
-        <ThemeScript />
       </head>
       <body>
-        <ThemeProvider>
-          <a href="#main" className="skip-link">
-            Skip to content
-          </a>
-          <Navbar />
-          <main id="main">{children}</main>
-          <Footer />
-        </ThemeProvider>
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
+        <main id="main">{children}</main>
+        <Footer />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}

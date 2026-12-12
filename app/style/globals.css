@@ -6,53 +6,27 @@
    Only colour changes between themes — spacing, type and hierarchy are shared.
    ========================================================================== */
 
-:root {
-  /* Surfaces */
-  --bg: #fcfbfa;
-  --bg-subtle: #f6f4f1;
-  --surface: #ffffff;
-
-  /* Ink */
-  --fg: #14110f;
-  --fg-muted: #5c5651; /* 6.8:1 on --bg */
-  --fg-faint: #78726d; /* 4.6:1 on --bg — AA for the 11-13px mono labels */
-
-  /* Lines */
-  --line: #e8e4df;
-  --line-strong: #d6d0c9;
-
-  /* Orange accent — the single brand colour */
-  --accent: #cc4708; /* 4.7:1 with white — AA for filled button labels */
-  --accent-ink: #c2410c; /* 5.1:1 on --bg for small text */
-  --accent-soft: rgb(204 71 8 / 0.09);
-  --accent-contrast: #ffffff;
-
-  /* Status */
-  --positive: #157f4a;
-
-  --shadow-sm: 0 1px 2px rgb(20 17 15 / 0.04);
-
-  color-scheme: light;
-}
-
+:root,
 .dark {
-  --bg: #0d0d0f;
-  --bg-subtle: #141416;
-  --surface: #151517;
+  /* One theme: near-black surfaces, neutral grays, no hue. */
+  --bg: #0a0a0a;
+  --bg-subtle: #111111;
+  --surface: #141414;
 
-  --fg: #f4f2f0;
-  --fg-muted: #a19b96; /* 7.1:1 on --bg */
-  --fg-faint: #827c78; /* 4.7:1 on --bg — AA for the 11-13px mono labels */
+  --fg: #ededed;
+  --fg-muted: #a3a3a3; /* 8.4:1 on --bg */
+  --fg-faint: #757575; /* 4.6:1 on --bg, AA for the small mono labels */
 
-  --line: #232326;
-  --line-strong: #33333a;
+  --line: #1f1f1f;
+  --line-strong: #2e2e2e;
 
-  --accent: #ff7a18;
-  --accent-ink: #ff9147;
-  --accent-soft: rgb(255 122 24 / 0.13);
-  --accent-contrast: #17110b;
+  /* The "accent" is just the brightest gray. */
+  --accent: #e5e5e5;
+  --accent-ink: #f5f5f5;
+  --accent-soft: rgb(255 255 255 / 0.06);
+  --accent-contrast: #0a0a0a;
 
-  --positive: #3ecf8e;
+  --positive: #4ade80;
 
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
 
@@ -89,7 +63,7 @@
 html {
   scroll-behavior: smooth;
   /* Sticky header height + breathing room, so anchors don't land under the nav */
-  scroll-padding-top: 6.5rem;
+  scroll-padding-top: 2rem;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -193,7 +167,7 @@ nav {
 
 .container {
   width: 100%;
-  max-width: 1160px;
+  max-width: 820px;
   margin-inline: auto;
   padding-inline: 1.25rem;
 }
@@ -342,4 +316,88 @@ nav {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ==========================================================================
+   FOLDER — project cards that open like a file folder on hover
+   ========================================================================== */
+
+.folder {
+  position: relative;
+  display: block;
+  aspect-ratio: 5 / 4;
+  perspective: 900px;
+}
+
+/* Back panel with the tab */
+.folder-back {
+  position: absolute;
+  inset: 0.625rem 0 0 0;
+  border-radius: 0 0.625rem 0.625rem 0.625rem;
+  background: #171717;
+  border: 1px solid var(--line-strong);
+}
+
+.folder-back::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: -0.6875rem;
+  height: 0.75rem;
+  width: 42%;
+  border: 1px solid var(--line-strong);
+  border-bottom: 0;
+  border-radius: 0.5rem 0.75rem 0 0;
+  background: #171717;
+}
+
+/* The "paper" peeking out of the folder: the project screenshot */
+.folder-paper {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 1.25rem;
+  height: 62%;
+  overflow: hidden;
+  border-radius: 0.375rem;
+  border: 1px solid #2a2a2a;
+  background: #0f0f0f;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.folder-paper img {
+  filter: grayscale(1) brightness(0.65);
+  transition: filter 420ms ease;
+}
+
+/* Front flap */
+.folder-front {
+  position: absolute;
+  inset: 38% 0 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0.875rem 1rem;
+  border-radius: 0.625rem;
+  border: 1px solid #333333;
+  background: linear-gradient(180deg, #232323 0%, #1a1a1a 100%);
+  box-shadow: 0 -8px 24px rgb(0 0 0 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.05);
+  transform-origin: bottom center;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease;
+}
+
+.folder:hover .folder-paper,
+.folder:focus-visible .folder-paper {
+  transform: translateY(-0.875rem);
+}
+
+.folder:hover .folder-paper img,
+.folder:focus-visible .folder-paper img {
+  filter: none;
+}
+
+.folder:hover .folder-front,
+.folder:focus-visible .folder-front {
+  transform: rotateX(-14deg);
+  border-color: #474747;
 }

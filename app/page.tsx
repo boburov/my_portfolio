@@ -1,25 +1,52 @@
-import { About } from "./components/sections/About";
-import { Contact } from "./components/sections/Contact";
-import { Experience } from "./components/sections/Experience";
-import { Expertise } from "./components/sections/Expertise";
-import { Hero } from "./components/sections/Hero";
-import { Projects } from "./components/sections/Projects";
-import { Services } from "./components/sections/Services";
-import { Stats } from "./components/sections/Stats";
-import { TechStack } from "./components/sections/TechStack";
+import { GitHubActivity } from "./components/home/GitHubActivity";
+import { Profile } from "./components/home/Profile";
+import { ProjectFolders } from "./components/home/ProjectFolders";
+import { Skills } from "./components/home/Skills";
+import { projects } from "./data/projects";
+
+// Rebuild the page (and the GitHub chart) at most every six hours.
+export const revalidate = 21600;
+
+function Block({
+  id,
+  label,
+  meta,
+  children,
+}: {
+  id: string;
+  label: string;
+  meta?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section id={id} aria-labelledby={`${id}-title`} className="mt-16 sm:mt-20">
+      <div className="mb-5 flex items-baseline justify-between gap-4">
+        <h2 id={`${id}-title`} className="t-meta">
+          {label}
+        </h2>
+        {meta && <span className="t-mono text-[11px] text-fg-faint">{meta}</span>}
+      </div>
+      {children}
+    </section>
+  );
+}
 
 export default function Home() {
   return (
-    <>
-      <Hero />
-      <Stats />
-      <About />
-      <Experience />
-      <Projects />
-      <Expertise />
-      <TechStack />
-      <Services />
-      <Contact />
-    </>
+    <div className="container pt-14 pb-10 sm:pt-20">
+      <Profile />
+
+      <Block id="skills" label="Skills">
+        <Skills />
+      </Block>
+
+      <Block id="activity" label="GitHub activity">
+        <GitHubActivity />
+      </Block>
+
+      <Block id="projects" label="Projects" meta={`~/projects · ${projects.length} folders`}>
+        <ProjectFolders />
+      </Block>
+    </div>
   );
 }

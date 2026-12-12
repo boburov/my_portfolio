@@ -1,7 +1,7 @@
 # boburov.dev — Personal Portfolio
 
 Personal portfolio of **Boburov Shukurillo**, Full-Stack Engineer.
-Minimal editorial design in white / charcoal with an orange accent, in both light and dark themes.
+A single centered page in black and gray: contacts and skills, a GitHub contribution chart, and projects as folders that open into case-study pages.
 
 ## Stack
 
@@ -32,6 +32,7 @@ The contact form relays messages to Telegram through a **server-side** route
 | --- | --- |
 | `TELEGRAM_BOT_TOKEN` | Bot token from @BotFather |
 | `TELEGRAM_CHAT_ID` | Chat that receives form submissions |
+| `GITHUB_TOKEN` | Optional. Any GitHub token with no scopes; the activity chart then reads GitHub's GraphQL API instead of a public mirror |
 
 Set both in `.env.local` locally and in the hosting provider's environment variables.
 Without them the form returns a clear "not configured" message instead of failing silently.

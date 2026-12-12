@@ -1,0 +1,42 @@
+import Image from "next/image";
+import Link from "next/link";
+
+import { projects } from "../../data/projects";
+
+/** Each project lives in a folder; hovering lifts the screenshot out of it. */
+export function ProjectFolders() {
+  return (
+    <ul className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-8">
+      {projects.map((project) => (
+        <li key={project.slug}>
+          <Link
+            href={`/projects/${project.slug}`}
+            className="folder"
+            aria-label={`Open ${project.projectName}`}
+          >
+            <span className="folder-back" aria-hidden="true" />
+            <span className="folder-paper" aria-hidden="true">
+              <Image
+                src={project.img}
+                alt=""
+                fill
+                sizes="(max-width: 640px) 45vw, 240px"
+                className="object-cover object-top"
+              />
+            </span>
+            <span className="folder-front">
+              <span className="truncate text-[14px] font-semibold tracking-[-0.01em] text-fg">
+                {project.projectName}
+              </span>
+              <span className="t-mono mt-0.5 flex items-center gap-2 text-[11px] text-fg-faint">
+                <span>{project.year}</span>
+                <span aria-hidden="true">·</span>
+                <span className="truncate">{project.status}</span>
+              </span>
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
