@@ -21,8 +21,8 @@ function Block({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="mt-12 sm:mt-20">
-      <div className="mb-5 flex items-baseline justify-between gap-4">
+    <section id={id} aria-labelledby={`${id}-title`} className="mt-9 sm:mt-12">
+      <div className="mb-3 flex items-baseline justify-between gap-4">
         <h2 id={`${id}-title`} className="t-meta">
           {label}
         </h2>
@@ -35,7 +35,7 @@ function Block({
 
 export default function Home() {
   return (
-    <div className="container pt-8 pb-10 sm:pt-20">
+    <div className="container pt-6 pb-8 sm:pt-12">
       <Profile />
 
       <Block id="social" label="Social">

@@ -13,7 +13,7 @@ export function Socials() {
             href={s.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex h-full items-center gap-3 bg-bg px-3.5 py-3 transition-colors hover:bg-bg-subtle"
+            className="group flex h-full items-center gap-2.5 bg-bg px-3 py-2 transition-colors hover:bg-bg-subtle"
           >
             <span className="text-fg-faint transition-colors group-hover:text-fg">
               {s.icon === "linkedin" ? (
@@ -23,8 +23,8 @@ export function Socials() {
               )}
             </span>
             <span className="min-w-0">
-              <span className="block text-[13px] font-medium leading-tight text-fg">{s.label}</span>
-              <span className="t-mono block truncate text-[11.5px] text-fg-faint">{s.handle}</span>
+              <span className="block text-[12.5px] font-medium leading-tight text-fg">{s.label}</span>
+              <span className="t-mono block truncate text-[11px] leading-tight text-fg-faint">{s.handle}</span>
             </span>
           </a>
         </li>

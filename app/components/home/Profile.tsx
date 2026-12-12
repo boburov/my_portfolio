@@ -34,22 +34,22 @@ const links = [
 
 export function Profile() {
   return (
-    <header className="flex flex-col gap-6 sm:gap-8">
-      <div className="flex flex-col-reverse gap-5 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+    <header className="flex flex-col gap-4 sm:gap-5">
+      <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
         <div className="flex min-w-0 items-center gap-4 sm:gap-5">
           <Image
             src={profile.avatar}
             alt={profile.name}
-            width={72}
-            height={72}
+            width={56}
+            height={56}
             priority
-            className="h-14 w-14 rounded-full sm:h-[72px] sm:w-[72px] border border-line-strong object-cover grayscale"
+            className="h-12 w-12 rounded-full sm:h-14 sm:w-14 border border-line-strong object-cover grayscale"
           />
           <div className="min-w-0">
-            <h1 className="text-[22px] font-semibold leading-tight tracking-[-0.02em] sm:text-[30px]">
+            <h1 className="text-[20px] font-semibold leading-tight tracking-[-0.02em] sm:text-[24px]">
               {profile.name}
             </h1>
-            <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-fg-muted">
+            <p className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[13px] text-fg-muted">
               {profile.role}
               <span aria-hidden="true" className="hidden text-fg-faint sm:inline">·</span>
               <span className="inline-flex items-center gap-1.5">
@@ -62,7 +62,7 @@ export function Profile() {
         <ThemeToggle className="shrink-0 self-end sm:self-auto" />
       </div>
 
-      <p className="text-[15px] leading-relaxed text-fg-muted">{profile.headline}</p>
+      <p className="text-[14px] leading-relaxed text-fg-muted">{profile.headline}</p>
 
       <ul className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2">
         {links.map((link) => (
@@ -71,18 +71,18 @@ export function Profile() {
               href={link.href}
               target={link.href.startsWith("http") ? "_blank" : undefined}
               rel="noopener noreferrer"
-              className="group flex h-full items-center gap-3 bg-bg px-4 py-2.5 transition-colors sm:py-3 hover:bg-bg-subtle"
+              className="group flex h-full items-center gap-3 bg-bg px-3.5 py-2 transition-colors hover:bg-bg-subtle"
             >
               <span className="text-fg-faint transition-colors group-hover:text-fg">{link.icon}</span>
               <span className="t-meta hidden w-16 shrink-0 sm:block">{link.label}</span>
-              <span className="truncate text-[13.5px] text-fg">{link.value}</span>
+              <span className="truncate text-[13px] text-fg">{link.value}</span>
             </a>
           </li>
         ))}
       </ul>
 
-      <a href={profile.cv} download className="btn btn-outline h-10 w-full px-3.5 text-[13px] sm:h-9 sm:w-auto sm:self-start">
-        <Download size={14} strokeWidth={1.75} aria-hidden="true" />
+      <a href={profile.cv} download className="inline-flex h-8 w-full items-center justify-center gap-2 rounded-md border border-line-strong px-3 text-[12.5px] font-medium transition-colors hover:bg-bg-subtle sm:w-auto sm:self-start">
+        <Download size={13} strokeWidth={1.75} aria-hidden="true" />
         Download CV
       </a>
     </header>

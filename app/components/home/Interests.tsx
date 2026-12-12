@@ -10,10 +10,12 @@ export function Interests() {
       {interests.map((item, i) => {
         const Icon = icons[i % icons.length];
         return (
-          <li key={item.title} className="flex flex-col gap-2 bg-bg px-3.5 py-3.5">
-            <Icon size={15} strokeWidth={1.75} aria-hidden="true" className="text-fg-faint" />
-            <span className="text-[13px] font-medium leading-tight text-fg">{item.title}</span>
-            <span className="text-[12px] leading-snug text-fg-faint">{item.note}</span>
+          <li key={item.title} className="flex items-start gap-2.5 bg-bg px-3 py-2.5">
+            <Icon size={14} strokeWidth={1.75} aria-hidden="true" className="mt-px shrink-0 text-fg-faint" />
+            <span className="min-w-0">
+              <span className="block text-[12.5px] font-medium leading-tight text-fg">{item.title}</span>
+              <span className="mt-0.5 block text-[11.5px] leading-snug text-fg-faint">{item.note}</span>
+            </span>
           </li>
         );
       })}

@@ -66,7 +66,7 @@ export async function GitHubActivity() {
   return (
     <div>
       <div className="flex items-baseline justify-between gap-4">
-        <p className="text-[13px] text-fg-muted">
+        <p className="text-[12.5px] text-fg-muted">
           {data ? (
             <>
               <span className="font-medium text-fg">{data.total.toLocaleString("en-US")}</span>{" "}
@@ -86,7 +86,7 @@ export async function GitHubActivity() {
         </a>
       </div>
 
-      <div className="mt-4 overflow-x-auto rounded-lg border border-line bg-bg-subtle p-4">
+      <div className="mt-2.5 overflow-x-auto rounded-lg border border-line bg-bg-subtle p-3">
         <svg
           viewBox={`0 0 ${width} ${height}`}
           className="block h-auto w-full min-w-[640px]"
@@ -140,7 +140,7 @@ export async function GitHubActivity() {
         </svg>
       </div>
 
-      <div className="mt-3 flex items-center justify-end gap-1.5 t-mono text-[11px] text-fg-faint">
+      <div className="mt-2 flex items-center justify-end gap-1.5 t-mono text-[11px] text-fg-faint">
         <span className="mr-1">Less</span>
         {SHADES.map((c) => (
           <span key={c} className="h-2.5 w-2.5 rounded-[2px]" style={{ background: c }} />

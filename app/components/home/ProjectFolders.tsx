@@ -6,7 +6,7 @@ import { projects } from "../../data/projects";
 /** Each project lives in a folder; hovering lifts the screenshot out of it. */
 export function ProjectFolders() {
   return (
-    <ul className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-8">
+    <ul className="grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-3 sm:gap-x-4 sm:gap-y-5">
       {projects.map((project) => (
         <li key={project.slug}>
           <Link
