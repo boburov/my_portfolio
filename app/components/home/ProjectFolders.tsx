@@ -28,10 +28,12 @@ export function ProjectFolders() {
               <span className="truncate text-[13px] font-semibold sm:text-[14px] tracking-[-0.01em] text-fg">
                 {project.projectName}
               </span>
-              <span className="t-mono mt-0.5 flex items-center gap-2 text-[11px] text-fg-faint">
-                <span>{project.year}</span>
+              <span className="t-mono mt-0.5 flex min-w-0 items-center gap-2 overflow-hidden whitespace-nowrap text-[11px] text-fg-faint">
+                <span className="shrink-0">{project.year.split(" ")[0]}</span>
                 <span aria-hidden="true">·</span>
-                <span className="truncate">{project.status}</span>
+                <span className={`truncate ${project.badge ? "text-fg-muted" : ""}`}>
+                  {project.badge ?? project.status}
+                </span>
               </span>
             </span>
           </Link>

@@ -106,9 +106,9 @@ export const stats: Stat[] = [
     note: "Web, mobile, startups, bots and AI",
   },
   {
-    value: "3.3k+",
+    value: "6k+",
     label: "Users reached",
-    note: "1.3k on Sevenedu, 2k on DexFilm",
+    note: "3k on SevenEdu web, 1k on the mobile app, 2k on DexFilm",
   },
   {
     value: "3",

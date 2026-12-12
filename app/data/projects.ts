@@ -41,6 +41,8 @@ export type Project = {
   year: string;
   status: ProjectStatus;
   featured: boolean;
+  /** Short headline number shown on the project folder, e.g. "3k+ users". */
+  badge?: string;
   features: string[];
   challenges: string[];
   results: { label: string; value: string }[];
@@ -117,7 +119,8 @@ export const projects: Project[] = [
       seveneduSpeaking
     ],
     "projectName": "SevenEdu Web",
-    "tagline": "Online education platform — 1.3k+ users, 1bn+ so'm in turnover",
+    "tagline": "Online education platform — 3k+ users, 1bn+ so'm in turnover",
+    "badge": "3k+ users",
     "problem": "Course providers in Uzbekistan had no single place to sell courses, deliver video lessons, test students and track their progress.",
     "description": "A language-learning web platform with courses, video lessons, assessments, progress tracking, payments and an administration panel. The web and mobile clients share the same backend.",
     "longDescription": "SevenEdu is a language-learning platform for the Uzbek market, with courses in seven languages. Students watch lessons, take tests, practise speaking and track their progress. I built the web client, backend and administration tools, including authentication, payments and course management. The same backend serves the published iOS and Android apps.",
@@ -145,7 +148,7 @@ export const projects: Project[] = [
     "results": [
       {
         "label": "Registered users",
-        "value": "1.3k+"
+        "value": "3k+"
       },
       {
         "label": "Active users",
@@ -183,7 +186,8 @@ export const projects: Project[] = [
       mobileGames
     ],
     "projectName": "SevenEdu Mobile",
-    "tagline": "Language learning on iOS and Android — published on App Store and Google Play",
+    "tagline": "Language learning on iOS and Android — 1k+ users, rated 4.5 on Google Play",
+    "badge": "★ 4.5 · 1k+",
     "problem": "Most Sevenedu students study on their phones, and a mobile browser is a poor place to watch a lesson or study offline.",
     "description": "A Flutter app for learning seven languages through lessons, tests, speaking practice and games. Available on both App Store and Google Play.",
     "longDescription": "SevenEdu Mobile brings the language-learning platform to iPhone, iPad and Android from a shared Flutter codebase. Students follow courses, continue lessons, practise pronunciation and review progress. Streaks, coins, rankings and games support regular practice. I integrated the app with the SevenEdu backend and prepared the mobile store releases.",
@@ -208,6 +212,14 @@ export const projects: Project[] = [
       "Preparing signing, store metadata and screenshots for the iOS and Android releases."
     ],
     "results": [
+      {
+        "label": "Mobile users",
+        "value": "1k+"
+      },
+      {
+        "label": "Google Play rating",
+        "value": "★ 4.5"
+      },
       {
         "label": "Published on",
         "value": "App Store + Google Play"
