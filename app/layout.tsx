@@ -60,9 +60,9 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: "/logo.svg", type: "image/svg+xml" },
-      { url: "/boburov.png" },
+      { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
     ],
-    apple: "/boburov.png",
+    apple: { url: "/apple-icon.png", sizes: "180x180" },
   },
   openGraph: {
     type: "profile",
