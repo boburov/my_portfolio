@@ -38,16 +38,12 @@ export default function Home() {
     <div className="container pt-6 pb-8 sm:pt-12">
       <Profile />
 
-      <Block id="social" label="Social">
-        <Socials />
+      <Block id="activity" label="GitHub activity">
+        <GitHubActivity />
       </Block>
 
       <Block id="skills" label="Skills">
         <Skills />
-      </Block>
-
-      <Block id="activity" label="GitHub activity">
-        <GitHubActivity />
       </Block>
 
       <Block id="projects" label="Projects" meta={`~/projects · ${projects.length} folders`}>
@@ -56,6 +52,10 @@ export default function Home() {
 
       <Block id="interests" label="Interests">
         <Interests />
+      </Block>
+
+      <Block id="social" label="Social">
+        <Socials />
       </Block>
     </div>
   );

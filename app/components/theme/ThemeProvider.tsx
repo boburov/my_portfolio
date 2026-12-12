@@ -1,22 +1,18 @@
 "use client";
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-} from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 
-export type Theme = "light" | "dark" | "system";
+/**
+ * Two themes, light and dark. Until the visitor picks one, the page follows
+ * the operating system (and keeps following it live). A pick is stored and
+ * wins from then on.
+ */
+export type Theme = "light" | "dark";
 export const STORAGE_KEY = "boburov-theme";
 
 type ThemeContextValue = {
-  /** What the user chose. */
+  /** What is painted right now. */
   theme: Theme;
-  /** What is actually painted right now. */
-  resolved: "light" | "dark";
   setTheme: (theme: Theme) => void;
   /** False until after hydration, so the toggle can avoid a mismatched first paint. */
   mounted: boolean;
@@ -24,48 +20,45 @@ type ThemeContextValue = {
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
-const prefersDark = () =>
-  typeof window !== "undefined" &&
-  window.matchMedia("(prefers-color-scheme: dark)").matches;
+const systemTheme = (): Theme =>
+  window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 
-const apply = (theme: Theme) => {
-  const dark = theme === "dark" || (theme === "system" && prefersDark());
-  document.documentElement.classList.toggle("dark", dark);
-  return dark ? "dark" : "light";
+const readStored = (): Theme | null => {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw === "light" || raw === "dark" ? raw : null;
+  } catch {
+    return null;
+  }
 };
+
+const paint = (theme: Theme) => document.documentElement.classList.toggle("dark", theme === "dark");
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<Theme>("dark");
-  const [resolved, setResolved] = useState<"light" | "dark">("dark");
   const [mounted, setMounted] = useState(false);
 
-  // Read the stored preference. The blocking script in <head> has already
-  // painted the correct theme; this only syncs React state to it.
+  // The blocking script in <head> painted the first frame; sync state to it.
   useEffect(() => {
-    let stored: Theme = "dark";
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw === "light" || raw === "dark" || raw === "system") stored = raw;
-    } catch {
-      /* private mode / storage disabled — fall back to dark */
-    }
-    setThemeState(stored);
-    setResolved(apply(stored));
+    const initial = readStored() ?? systemTheme();
+    paint(initial); // hydration can reset <html class>, so re-apply it
+    setThemeState(initial);
     setMounted(true);
-  }, []);
 
-  // Follow the OS while the user is on "system".
-  useEffect(() => {
-    if (theme !== "system") return;
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const onChange = () => setResolved(apply("system"));
+    const onChange = () => {
+      if (readStored()) return; // an explicit pick wins
+      const next = systemTheme();
+      paint(next);
+      setThemeState(next);
+    };
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
-  }, [theme]);
+  }, []);
 
   const setTheme = useCallback((next: Theme) => {
+    paint(next);
     setThemeState(next);
-    setResolved(apply(next));
     try {
       localStorage.setItem(STORAGE_KEY, next);
     } catch {
@@ -73,11 +66,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  const value = useMemo(
-    () => ({ theme, resolved, setTheme, mounted }),
-    [theme, resolved, setTheme, mounted],
-  );
-
+  const value = useMemo(() => ({ theme, setTheme, mounted }), [theme, setTheme, mounted]);
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 

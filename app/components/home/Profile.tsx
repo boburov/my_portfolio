@@ -43,7 +43,7 @@ export function Profile() {
             width={56}
             height={56}
             priority
-            className="h-12 w-12 rounded-full sm:h-14 sm:w-14 border border-line-strong object-cover grayscale"
+            className="h-12 w-12 rounded-full border border-line-strong object-cover grayscale sm:h-14 sm:w-14"
           />
           <div className="min-w-0">
             <h1 className="text-[20px] font-semibold leading-tight tracking-[-0.02em] sm:text-[24px]">
@@ -59,7 +59,17 @@ export function Profile() {
             </p>
           </div>
         </div>
-        <ThemeToggle className="shrink-0 self-end sm:self-auto" />
+        <div className="flex shrink-0 items-center gap-2 self-end sm:self-auto">
+          <a
+            href={profile.cv}
+            download
+            className="inline-flex h-8 items-center gap-1.5 rounded-full border border-line-strong px-3 text-[12.5px] font-medium transition-colors hover:border-fg-faint hover:bg-bg-subtle"
+          >
+            <Download size={13} strokeWidth={1.75} aria-hidden="true" />
+            CV
+          </a>
+          <ThemeToggle />
+        </div>
       </div>
 
       <p className="text-[14px] leading-relaxed text-fg-muted">{profile.headline}</p>
@@ -80,11 +90,6 @@ export function Profile() {
           </li>
         ))}
       </ul>
-
-      <a href={profile.cv} download className="inline-flex h-8 w-full items-center justify-center gap-2 rounded-md border border-line-strong px-3 text-[12.5px] font-medium transition-colors hover:bg-bg-subtle sm:w-auto sm:self-start">
-        <Download size={13} strokeWidth={1.75} aria-hidden="true" />
-        Download CV
-      </a>
     </header>
   );
 }
