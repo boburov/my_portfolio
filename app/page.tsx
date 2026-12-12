@@ -1,7 +1,9 @@
 import { GitHubActivity } from "./components/home/GitHubActivity";
+import { Interests } from "./components/home/Interests";
 import { Profile } from "./components/home/Profile";
 import { ProjectFolders } from "./components/home/ProjectFolders";
 import { Skills } from "./components/home/Skills";
+import { Socials } from "./components/home/Socials";
 import { projects } from "./data/projects";
 
 // Rebuild the page (and the GitHub chart) at most every six hours.
@@ -19,7 +21,7 @@ function Block({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="mt-16 sm:mt-20">
+    <section id={id} aria-labelledby={`${id}-title`} className="mt-12 sm:mt-20">
       <div className="mb-5 flex items-baseline justify-between gap-4">
         <h2 id={`${id}-title`} className="t-meta">
           {label}
@@ -33,8 +35,12 @@ function Block({
 
 export default function Home() {
   return (
-    <div className="container pt-14 pb-10 sm:pt-20">
+    <div className="container pt-8 pb-10 sm:pt-20">
       <Profile />
+
+      <Block id="social" label="Social">
+        <Socials />
+      </Block>
 
       <Block id="skills" label="Skills">
         <Skills />
@@ -46,6 +52,10 @@ export default function Home() {
 
       <Block id="projects" label="Projects" meta={`~/projects · ${projects.length} folders`}>
         <ProjectFolders />
+      </Block>
+
+      <Block id="interests" label="Interests">
+        <Interests />
       </Block>
     </div>
   );

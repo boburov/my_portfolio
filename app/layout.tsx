@@ -104,7 +104,15 @@ const personSchema = {
   email: `mailto:${contact.email}`,
   telephone: contact.phone,
   address: { "@type": "PostalAddress", addressCountry: "UZ" },
-  sameAs: [contact.github, contact.linkedin, contact.telegramUrl, contact.instagram],
+  sameAs: [
+    contact.github,
+    contact.linkedin,
+    contact.telegramUrl,
+    contact.instagram,
+    contact.youtube,
+    contact.x,
+    contact.chess,
+  ],
   knowsAbout: [
     "TypeScript",
     "React",

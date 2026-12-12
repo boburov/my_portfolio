@@ -10,14 +10,14 @@ export function Skills() {
           key={group.title}
           className="grid border-b border-line last:border-b-0 sm:grid-cols-[9rem_minmax(0,1fr)]"
         >
-          <div className="t-meta flex items-center border-b border-line bg-bg-subtle px-4 py-2.5 sm:border-r sm:border-b-0">
+          <div className="t-meta flex items-center border-b border-line bg-bg-subtle px-3.5 py-2 sm:border-r sm:border-b-0 sm:px-4 sm:py-2.5">
             {group.title}
           </div>
           <ul className="grid grid-cols-2 gap-px bg-line md:grid-cols-3">
             {group.items.map((tech) => (
               <li
                 key={tech.name}
-                className="flex items-center gap-2 bg-bg px-3 py-2 text-[13px] text-fg-muted"
+                className="flex items-center gap-2 bg-bg px-3 py-[7px] text-[12.5px] text-fg-muted sm:py-2 sm:text-[13px]"
                 title={tech.note}
               >
                 <span className="text-fg-faint">

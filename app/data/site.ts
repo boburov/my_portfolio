@@ -45,7 +45,30 @@ export const contact = {
   github: "https://github.com/boburov",
   linkedin: "https://linkedin.com/in/boburovdev",
   instagram: "https://instagram.com/boburov_sh",
+  youtube: "https://youtube.com/@boburov_sh",
+  x: "https://x.com/boburov_sh",
+  chess: "https://www.chess.com/member/boburov",
 } as const;
+
+/* Social profiles shown on the homepage. `icon` is a key in brand-paths.ts. */
+export const socialProfiles = [
+  { label: "Instagram", handle: "@boburov_sh", href: contact.instagram, icon: "instagram" },
+  { label: "YouTube", handle: "@boburov_sh", href: contact.youtube, icon: "youtube" },
+  { label: "X", handle: "@boburov_sh", href: contact.x, icon: "x" },
+  { label: "Telegram", handle: "@boburov_sh", href: contact.telegramUrl, icon: "telegram" },
+  { label: "Chess.com", handle: "boburov", href: contact.chess, icon: "chess" },
+  { label: "LinkedIn", handle: "boburovdev", href: contact.linkedin, icon: "linkedin" },
+] as const;
+
+/* Things I care about outside client work. */
+export const interests = [
+  { title: "Chess", note: "Playing on Chess.com" },
+  { title: "AI & machine learning", note: "Speech models, LLM tools, hackathons" },
+  { title: "3D & VR on the web", note: "Three.js and WebXR experiments" },
+  { title: "Design & UX", note: "Clean, minimal interfaces" },
+  { title: "Music", note: "Built my own player, Intela" },
+  { title: "Education tech", note: "Most of my products teach something" },
+] as const;
 
 export type SocialLink = { label: string; href: string; handle: string };
 
