@@ -158,8 +158,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <Footer />
         </ThemeProvider>
         <JsonLd data={siteSchema} />
-        {/* Google tag (gtag.js). Loads after hydration so it doesn't block the first paint;
-            LeadForm's generate_lead event only fires later, on submit. */}
+        {/* Google tag (gtag.js). Loads after hydration so it doesn't block the first paint. */}
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_TAG_ID}`}
           strategy="afterInteractive"

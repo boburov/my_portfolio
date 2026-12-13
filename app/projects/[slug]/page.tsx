@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from "lucide-react";
 
 import { getProjectBySlug, projects, techLabel } from "../../data/projects";
-import { profile } from "../../data/site";
+import { contact, profile } from "../../data/site";
 import { JsonLd } from "../../components/ui/JsonLd";
 import { Reveal } from "../../components/ui/Reveal";
 import { StatusBadge } from "../../components/ui/StatusBadge";
@@ -214,13 +214,18 @@ export default async function ProjectPage({ params }: Params) {
         <p className="min-w-0">
           <span className="block text-[16px] font-semibold">Need something similar built?</span>
           <span className="mt-1 block text-[14px] text-fg-muted">
-            Free quote and plan within 24 hours.
+            Tell me about it on Telegram: {contact.telegram}
           </span>
         </p>
-        <Link href="/start-project" className="btn btn-accent h-9 shrink-0 self-start px-3.5 text-[13px] sm:self-auto">
-          Start a project
-          <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
-        </Link>
+        <a
+          href={contact.telegramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn btn-accent h-9 shrink-0 self-start px-3.5 text-[13px] sm:self-auto"
+        >
+          Message me
+          <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
+        </a>
       </div>
 
       {/* Next folder */}

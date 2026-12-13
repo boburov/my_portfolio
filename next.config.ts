@@ -20,6 +20,9 @@ const nextConfig: NextConfig = {
       { source: "/ability", destination: "/#skills", permanent: true },
       { source: "/skills", destination: "/#skills", permanent: true },
       { source: "/projects", destination: "/#projects", permanent: false },
+      // Removed pages; contact details are on the homepage.
+      { source: "/contact", destination: "/", permanent: true },
+      { source: "/start-project", destination: "/", permanent: true },
     ];
   },
 };

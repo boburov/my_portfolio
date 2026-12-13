@@ -1,6 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, Download, Mail, Phone } from "lucide-react";
+import { Download, Mail, Phone } from "lucide-react";
 
 import { contact, profile } from "../../data/site";
 import { ThemeToggle } from "../theme/ThemeToggle";
@@ -61,13 +60,6 @@ export function Profile() {
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-2 self-end sm:self-auto">
-          <Link
-            href="/start-project"
-            className="inline-flex h-8 items-center gap-1.5 rounded-full bg-accent px-3 text-[12.5px] font-medium text-accent-contrast transition-colors hover:bg-[color-mix(in_oklab,var(--accent)_88%,black)]"
-          >
-            Start a project
-            <ArrowRight size={13} strokeWidth={1.75} aria-hidden="true" />
-          </Link>
           <a
             href={profile.cv}
             download

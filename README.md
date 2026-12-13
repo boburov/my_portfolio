@@ -19,23 +19,15 @@ and CSS transitions, and honour `prefers-reduced-motion`.
 
 ```bash
 npm install
-cp .env.example .env.local   # then fill in the Telegram values
+cp .env.example .env.local   # optional: GITHUB_TOKEN
 npm run dev
 ```
 
 ## Environment variables
 
-The contact form relays messages to Telegram through a **server-side** route
-(`app/api/contact/route.ts`), so the bot token never reaches the browser.
-
 | Variable | Description |
 | --- | --- |
-| `TELEGRAM_BOT_TOKEN` | Bot token from @BotFather |
-| `TELEGRAM_CHAT_ID` | Chat that receives form submissions |
 | `GITHUB_TOKEN` | Optional. Any GitHub token with no scopes; the activity chart then reads GitHub's GraphQL API instead of a public mirror |
-
-Set both in `.env.local` locally and in the hosting provider's environment variables.
-Without them the form returns a clear "not configured" message instead of failing silently.
 
 ## Editing content
 
@@ -55,7 +47,6 @@ the technology stack. Add a key there and reference it as `icon` in `stackGroups
 app/
  ├─ layout.tsx              # fonts, metadata, JSON-LD, theme boot, chrome
  ├─ page.tsx                # composes the homepage sections
- ├─ api/contact/route.ts    # Telegram relay (server only)
  ├─ data/                   # all site content
  ├─ components/
  │   ├─ Navbar.tsx  Footer.tsx  ProjectRow.tsx
@@ -64,7 +55,7 @@ app/
  │   ├─ theme/              # ThemeProvider, ThemeScript, ThemeToggle
  │   └─ ui/                 # Section, Reveal, StatusBadge, TechGlyph
  ├─ projects/[slug]/        # per-project case study (statically generated)
- ├─ contact/  blog/
+ ├─ blog/
  └─ style/globals.css       # design tokens + typography scale
 ```
 
