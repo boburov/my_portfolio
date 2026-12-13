@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from "lucide-react";
 
 import { getProjectBySlug, projects, techLabel } from "../../data/projects";
+import { profile } from "../../data/site";
+import { JsonLd } from "../../components/ui/JsonLd";
 import { Reveal } from "../../components/ui/Reveal";
 import { StatusBadge } from "../../components/ui/StatusBadge";
 import { Gallery } from "./Gallery";
@@ -19,15 +21,18 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const project = getProjectBySlug(slug);
   if (!project) return { title: "Project not found" };
 
+  const description = `${project.tagline}. Case study: the problem, what was built, results and stack.`;
+
   return {
-    title: project.projectName,
-    description: project.tagline,
+    title: { absolute: project.seoTitle },
+    description,
     alternates: { canonical: `/projects/${project.slug}` },
+    // og:image comes from ./opengraph-image.tsx
     openGraph: {
       type: "article",
       title: `${project.projectName} — ${project.role}`,
-      description: project.tagline,
-      images: [{ url: project.img.src, alt: `${project.projectName} interface` }],
+      description,
+      url: `/projects/${project.slug}`,
     },
   };
 }
@@ -54,8 +59,32 @@ export default async function ProjectPage({ params }: Params) {
     ...project.results.map((r) => ({ label: r.label, value: r.value })),
   ];
 
+  const url = `${profile.siteUrl}/projects/${project.slug}`;
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "@id": `${url}#work`,
+        name: project.projectName,
+        description: project.tagline,
+        url,
+        creator: { "@id": `${profile.siteUrl}/#person` },
+        keywords: project.usingLanguage.map(techLabel).join(", "),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${profile.siteUrl}/` },
+          { "@type": "ListItem", position: 2, name: project.projectName, item: url },
+        ],
+      },
+    ],
+  };
+
   return (
     <article className="container pt-10 pb-16 sm:pt-14">
+      <JsonLd data={schema} />
       {/* Path bar: reads like the folder you just opened */}
       <nav aria-label="Breadcrumb" className="flex items-center justify-between gap-4">
         <ol className="t-mono flex min-w-0 items-center gap-1.5 text-[12px] text-fg-faint">
@@ -181,10 +210,23 @@ export default async function ProjectPage({ params }: Params) {
         )}
       </div>
 
+      <div className="mt-16 flex flex-col gap-4 rounded-lg border border-line px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+        <p className="min-w-0">
+          <span className="block text-[16px] font-semibold">Need something similar built?</span>
+          <span className="mt-1 block text-[14px] text-fg-muted">
+            Free quote and plan within 24 hours.
+          </span>
+        </p>
+        <Link href="/start-project" className="btn btn-accent h-9 shrink-0 self-start px-3.5 text-[13px] sm:self-auto">
+          Start a project
+          <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
+        </Link>
+      </div>
+
       {/* Next folder */}
       <Link
         href={`/projects/${next.slug}`}
-        className="group mt-16 flex items-center justify-between gap-4 rounded-lg border border-line bg-bg-subtle px-5 py-4 transition-colors hover:border-line-strong"
+        className="group mt-3 flex items-center justify-between gap-4 rounded-lg border border-line bg-bg-subtle px-5 py-4 transition-colors hover:border-line-strong"
       >
         <span className="min-w-0">
           <span className="t-meta">Next project</span>

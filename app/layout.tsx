@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import Script from "next/script";
 
 import "./style/globals.css";
 import { Footer } from "./components/Footer";
 import { ThemeProvider } from "./components/theme/ThemeProvider";
 import { ThemeScript } from "./components/theme/ThemeScript";
+import { JsonLd } from "./components/ui/JsonLd";
 import { contact, profile } from "./data/site";
 
 const sans = Inter({
@@ -22,9 +24,10 @@ const mono = JetBrains_Mono({
 
 const GOOGLE_TAG_ID = "AW-18504146074";
 
-const title = `${profile.name} — ${profile.role}`;
+// Under 60 / 160 characters so search results show them whole.
+const title = `${profile.name} — Full-Stack Developer in ${profile.location}`;
 const description =
-  "Full-stack engineer from Uzbekistan building web, mobile and backend systems with Next.js, NestJS, PostgreSQL and Flutter. Available for remote and freelance work.";
+  "Full-stack developer in Uzbekistan building web apps, mobile apps and Telegram bots with Next.js, NestJS and Flutter. Open to remote and freelance work.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
@@ -64,6 +67,7 @@ export const metadata: Metadata = {
     ],
     apple: { url: "/apple-icon.png", sizes: "180x180" },
   },
+  // og:image comes from ./opengraph-image.tsx
   openGraph: {
     type: "profile",
     title,
@@ -71,16 +75,12 @@ export const metadata: Metadata = {
     url: profile.siteUrl,
     siteName: profile.brand,
     locale: "en_US",
-    images: [
-      { url: "/boburov.png", width: 1200, height: 630, alt: `${profile.name} — ${profile.role}` },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     site: "@boburov_sh",
     title,
     description,
-    images: ["/boburov.png"],
   },
 };
 
@@ -91,39 +91,55 @@ export const viewport: Viewport = {
   ],
 };
 
-/** Person schema so search engines read this as an engineer's profile. */
-const personSchema = {
+/**
+ * Site-wide graph: one Person and one WebSite with stable @ids that the
+ * homepage ProfilePage and the project pages point back to.
+ */
+const siteSchema = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: profile.name,
-  alternateName: "Shukurillo Boburov",
-  url: profile.siteUrl,
-  image: profile.avatar,
-  jobTitle: profile.role,
-  description,
-  email: `mailto:${contact.email}`,
-  telephone: contact.phone,
-  address: { "@type": "PostalAddress", addressCountry: "UZ" },
-  sameAs: [
-    contact.github,
-    contact.linkedin,
-    contact.telegramUrl,
-    contact.instagram,
-    contact.youtube,
-    contact.x,
-    contact.chess,
-  ],
-  knowsAbout: [
-    "TypeScript",
-    "React",
-    "Next.js",
-    "Node.js",
-    "NestJS",
-    "PostgreSQL",
-    "Prisma",
-    "Flutter",
-    "Dart",
-    "Docker",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${profile.siteUrl}/#website`,
+      url: `${profile.siteUrl}/`,
+      name: profile.brand,
+      inLanguage: "en",
+      publisher: { "@id": `${profile.siteUrl}/#person` },
+    },
+    {
+      "@type": "Person",
+      "@id": `${profile.siteUrl}/#person`,
+      name: profile.name,
+      alternateName: "Shukurillo Boburov",
+      url: `${profile.siteUrl}/`,
+      image: profile.avatar,
+      jobTitle: profile.role,
+      description,
+      email: contact.email,
+      telephone: contact.phone,
+      address: { "@type": "PostalAddress", addressCountry: "UZ" },
+      sameAs: [
+        contact.github,
+        contact.linkedin,
+        contact.telegramUrl,
+        contact.instagram,
+        contact.youtube,
+        contact.x,
+        contact.chess,
+      ],
+      knowsAbout: [
+        "TypeScript",
+        "React",
+        "Next.js",
+        "Node.js",
+        "NestJS",
+        "PostgreSQL",
+        "Prisma",
+        "Flutter",
+        "Dart",
+        "Docker",
+      ],
+    },
   ],
 };
 
@@ -131,16 +147,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`dark ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
-        {/* Google tag (gtag.js) — must sit right after <head>, only once per page. */}
-        <script async src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_TAG_ID}`} />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', '${GOOGLE_TAG_ID}');`,
-          }}
-        />
         <ThemeScript />
       </head>
       <body>
@@ -151,10 +157,19 @@ gtag('config', '${GOOGLE_TAG_ID}');`,
           <main id="main">{children}</main>
           <Footer />
         </ThemeProvider>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+        <JsonLd data={siteSchema} />
+        {/* Google tag (gtag.js). Loads after hydration so it doesn't block the first paint;
+            LeadForm's generate_lead event only fires later, on submit. */}
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_TAG_ID}`}
+          strategy="afterInteractive"
         />
+        <Script id="gtag-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GOOGLE_TAG_ID}');`}
+        </Script>
       </body>
     </html>
   );

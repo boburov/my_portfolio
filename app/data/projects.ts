@@ -33,6 +33,8 @@ export type Project = {
   images: StaticImageData[];
   projectName: string;
   tagline: string;
+  /** Search-result title for the project page; keep it under 60 characters. */
+  seoTitle: string;
   problem: string;
   description: string;
   longDescription: string;
@@ -65,6 +67,7 @@ export const projects: Project[] = [
     ],
     "projectName": "LearnStuff",
     "tagline": "3D, VR and AI learning labs — first place at the Andijan Nation AI hackathon",
+    "seoTitle": "LearnStuff: 3D, VR and AI Learning Labs | Case Study",
     "problem": "Textbook diagrams make it hard for students to explore a molecule, experiment with a scientific model or see how a system behaves.",
     "description": "An Uzbek-language education startup with interactive 3D models, science simulations, VR support and a contextual AI teacher. Our team won first place at the Andijan Nation AI hackathon with LearnStuff.",
     "longDescription": "LearnStuff turns lessons in chemistry, biology, physics, electronics and history into interactive experiences in the browser. Students inspect 3D models, change simulation parameters and ask a contextual AI teacher for an explanation in Uzbek. The project also includes VR and WebXR experiences. Our team took first place at the Andijan Nation AI hackathon with this startup.",
@@ -120,6 +123,7 @@ export const projects: Project[] = [
     ],
     "projectName": "SevenEdu Web",
     "tagline": "Online education platform — 3k+ users, 1bn+ so'm in turnover",
+    "seoTitle": "SevenEdu Web: Online Education Platform, 3k+ Users",
     "badge": "3k+ users",
     "problem": "Course providers in Uzbekistan had no single place to sell courses, deliver video lessons, test students and track their progress.",
     "description": "A language-learning web platform with courses, video lessons, assessments, progress tracking, payments and an administration panel. The web and mobile clients share the same backend.",
@@ -187,6 +191,7 @@ export const projects: Project[] = [
     ],
     "projectName": "SevenEdu Mobile",
     "tagline": "Language learning on iOS and Android — 1k+ users, rated 4.5 on Google Play",
+    "seoTitle": "SevenEdu Mobile: Language Learning App, 4.5 on Google Play",
     "badge": "★ 4.5 · 1k+",
     "problem": "Most Sevenedu students study on their phones, and a mobile browser is a poor place to watch a lesson or study offline.",
     "description": "A Flutter app for learning seven languages through lessons, tests, speaking practice and games. Available on both App Store and Google Play.",
@@ -253,6 +258,7 @@ export const projects: Project[] = [
     ],
     "projectName": "LC System / Nester",
     "tagline": "Education-centre management: CRM, finance, payroll, branches and Telegram",
+    "seoTitle": "LC System / Nester: Education-Centre CRM and ERP",
     "problem": "Education centres need one consistent view of students, schedules, payments, staff and branches instead of disconnected spreadsheets and chats.",
     "description": "An education-centre management platform with student and staff records, scheduling, attendance, finance, payroll, CRM and Telegram workflows.",
     "longDescription": "LC System, also presented as Nester, supports daily operations for education centres. Staff manage students, groups, timetables, attendance, payments, debt and salaries through role-based web panels. Separate administration tools provision centre-specific deployments and settings. Telegram bots and a Mini App support communication, reminders and access from chat. The codebase includes branch-scoped permissions, audit history, Excel workflows and AI-assisted reports.",
@@ -311,6 +317,7 @@ export const projects: Project[] = [
     ],
     "projectName": "Rosella Flowers",
     "tagline": "A flower-shop website with a bouquet catalogue and Telegram ordering",
+    "seoTitle": "Rosella Flowers: Flower-Shop Site with Telegram Orders",
     "problem": "A flower boutique needed a place for customers to browse bouquets, compare prices and prepare an order from their phone.",
     "description": "A mobile-first flower-shop website with a catalogue, product pages, a shopping basket and an order handoff to Telegram.",
     "longDescription": "Rosella Flowers presents bouquets in an app-style web storefront. Customers browse categories, search and sort products, review a bouquet and collect items in a basket. The site prepares a Telegram message containing the order so the customer can review and send it. An admin bot in the project lets authorised staff add products and photos to the catalogue.",
@@ -364,6 +371,7 @@ export const projects: Project[] = [
     ],
     "projectName": "Bayyina ERP",
     "tagline": "Education-centre ERP with admin, teacher and student panels",
+    "seoTitle": "Bayyina ERP: Education-Centre ERP | Case Study",
     "problem": "An education centre was tracking finance, attendance, groups and schedules across disconnected tools, with no single view of the business.",
     "description": "A complete ERP for an education centre covering finance, attendance, teachers, students and groups, with a separate panel for each of the three roles.",
     "longDescription": "Bayyina ERP is a full management system for education centres. Three roles — admin, teacher and student — each get their own panel. The system covers finance, attendance, groups, class schedules and academic results, all served by a single backend with role-based access control.",
@@ -416,6 +424,7 @@ export const projects: Project[] = [
     ],
     "projectName": "DexFilm Bot",
     "tagline": "Telegram film bot serving 2k+ users",
+    "seoTitle": "DexFilm Telegram Bot: 2k+ Users | Case Study",
     "problem": "Sharing a film library over Telegram by hand doesn't scale past a few dozen people, and there was no way to control access or see what was being watched.",
     "description": "A Telegram bot that lets 2k+ users search a film library and watch for free, with subscription-based access control and an admin panel.",
     "longDescription": "DexFilm delivers films through Telegram. Users search by title or pick a category and the bot sends the video directly. The backend is written in Node.js and stores data in a JSON file acting as a lightweight database. It currently serves more than 2,000 active users.",
@@ -462,6 +471,7 @@ export const projects: Project[] = [
     ],
     "projectName": "PrimePrint",
     "tagline": "Book-printing landing page with a live price calculator",
+    "seoTitle": "PrimePrint: Book-Printing Site with Price Calculator",
     "problem": "A book-printing service was quoting every job manually over chat, which slowed down orders and lost customers.",
     "description": "A landing page and online calculator for a book-printing service. Customers price their own job and the finished order goes straight to the owner through a Telegram bot.",
     "longDescription": "PrimePrint is a landing page and pricing calculator for a book-printing service. The customer picks page count, format and paper type, the price is calculated instantly, and the completed order is sent to the business owner through a Telegram bot — removing the manual quoting step entirely.",
@@ -509,6 +519,7 @@ export const projects: Project[] = [
     ],
     "projectName": "Intela",
     "tagline": "A personal music player for saved YouTube tracks",
+    "seoTitle": "Intela: Personal YouTube Music Player | Case Study",
     "problem": "Tracks I liked on YouTube were scattered across watch history with no way to keep them as a collection.",
     "description": "A pet project: save tracks you like from YouTube into one collection and play them back anywhere, any number of times.",
     "longDescription": "Intela is a personal music player. It collects tracks from YouTube into a single playable library, with playlist management and an offline mode. I built it for myself, but anyone can use it.",
@@ -556,6 +567,7 @@ export const projects: Project[] = [
     ],
     "projectName": "Alango",
     "tagline": "A pixel-art English-learning prototype with short game-like lessons",
+    "seoTitle": "Alango: Pixel-Art English Learning App Prototype",
     "problem": "An early product exploration of how short vocabulary games and a visual course map could make English practice easier to start.",
     "description": "An English-learning web prototype with a pixel-art interface, a six-unit course map and a playable sample lesson.",
     "longDescription": "Alango explores a game-like approach to English practice. The prototype combines a pixel-art visual system, a 3D voxel scene, an English course map and a sample vocabulary lesson. It is an early-stage personal product, with its prototype scope kept separate from the AI and league features described as future product ideas.",
@@ -604,6 +616,7 @@ export const projects: Project[] = [
     ],
     "projectName": "Pronunciation Coach API",
     "tagline": "An open-source pronunciation-scoring service built with wav2vec2 and phonemes",
+    "seoTitle": "Pronunciation Coach API: Open-Source wav2vec2 Scoring",
     "problem": "Language-learning apps need feedback on how a word sounds without making every assessment depend on a hosted speech API.",
     "description": "A Python service that compares recorded speech with reference phonemes and returns a pronunciation score, with a small browser recording interface.",
     "longDescription": "Pronunciation Coach accepts a short recording, target word and language. FFmpeg normalises the audio, wav2vec2 predicts phonemes and espeak-ng provides a reference pronunciation. The service compares the sequences and returns an accuracy score with phoneme-level data. It supports eight languages and includes API-key subscriptions, quotas, concurrency limits and usage reporting. Models are downloaded during setup; scoring can then run locally.",

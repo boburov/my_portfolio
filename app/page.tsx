@@ -4,7 +4,9 @@ import { Profile } from "./components/home/Profile";
 import { ProjectFolders } from "./components/home/ProjectFolders";
 import { Skills } from "./components/home/Skills";
 import { Socials } from "./components/home/Socials";
+import { JsonLd } from "./components/ui/JsonLd";
 import { projects } from "./data/projects";
+import { profile } from "./data/site";
 
 // Rebuild the page (and the GitHub chart) at most every six hours.
 export const revalidate = 21600;
@@ -33,9 +35,19 @@ function Block({
   );
 }
 
+const profilePageSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": `${profile.siteUrl}/#profilepage`,
+  url: `${profile.siteUrl}/`,
+  isPartOf: { "@id": `${profile.siteUrl}/#website` },
+  mainEntity: { "@id": `${profile.siteUrl}/#person` },
+};
+
 export default function Home() {
   return (
     <div className="container pt-6 pb-8 sm:pt-12">
+      <JsonLd data={profilePageSchema} />
       <Profile />
 
       <Block id="activity" label="GitHub activity">
