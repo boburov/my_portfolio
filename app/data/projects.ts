@@ -22,6 +22,8 @@ import lcFinance from "../../assets/projects/lc-system/02-finance.png";
 import lcAnalytics from "../../assets/projects/lc-system/03-analytics.png";
 import alango from "../../assets/projects/alango/alango-home.jpg";
 import alangoLesson from "../../assets/projects/alango/alango-lesson.jpg";
+import telefonBozor from "../../assets/projects/telefon-bozor/01-listings.jpg";
+import telefonBozorListing from "../../assets/projects/telefon-bozor/02-listing.jpg";
 import pronunciation from "../../assets/projects/pronunciation-coach/pronunciation-coach.jpg";
 
 export type ProjectStatus = "Live" | "In Development" | "Delivered" | "Personal";
@@ -306,6 +308,57 @@ export const projects: Project[] = [
     "type": "project",
     "gitHb": "",
     "netlify": "https://markaz.nester.uz/owner/dashboard"
+  },
+  {
+    "id": 11,
+    "slug": "telefon-bozor",
+    "img": telefonBozor,
+    "images": [
+      telefonBozor,
+      telefonBozorListing
+    ],
+    "projectName": "Telefon Bozor",
+    "tagline": "A phone marketplace app for Uzbekistan — 500+ installs on Google Play",
+    "seoTitle": "Telefon Bozor: Flutter Phone Marketplace App on Google Play",
+    "badge": "500+ installs",
+    "problem": "People buying a new or used phone in Uzbekistan need to compare listings by brand, condition, price and region, then reach the seller quickly.",
+    "description": "A Flutter app for browsing new and used phone listings across Uzbekistan, with search, filters, saved listings and one-tap calls to sellers. Published on Google Play.",
+    "longDescription": "Telefon Bozor puts phone listings from across Uzbekistan in one Android app. Buyers search and filter by brand, condition, region and price, open a listing to see its photos and details, and call the seller directly. No account is needed to browse. I rewrote the original React Native (Expo) app in Flutter, keeping the same interface and behaviour, and connected it to the Telefon Bozor API. I built the app; the Google Play release was handled by someone else on the project.",
+    "role": "Mobile Developer",
+    "year": "2026",
+    "status": "Live",
+    "featured": false,
+    "features": [
+      "Search with brand, condition, region, currency and price filters",
+      "Listing pages with a photo gallery and seller details",
+      "One-tap calls to the seller",
+      "Saved listings available offline",
+      "Paginated catalogue that loads as you scroll",
+      "Browsing without registration"
+    ],
+    "challenges": [
+      "Rewriting the React Native app in Flutter while keeping its layout, text and behaviour the same.",
+      "Keeping search responsive without flooding the API, handled with a 400 ms debounce and paginated requests."
+    ],
+    "results": [
+      {
+        "label": "Google Play installs",
+        "value": "500+"
+      },
+      {
+        "label": "Published on",
+        "value": "Google Play"
+      }
+    ],
+    "usingLanguage": [
+      "flutter",
+      "dart",
+      "riverpod"
+    ],
+    "type": "project",
+    "gitHb": "https://github.com/boburov/TelefonBozor",
+    "netlify": "",
+    "playStoreUrl": "https://play.google.com/store/apps/details?id=com.telefonbozor.app"
   },
   {
     "id": 6,
@@ -679,6 +732,7 @@ export const techLabels: Record<string, string> = {
   "docker": "Docker",
   "flutter": "Flutter",
   "dart": "Dart",
+  "riverpod": "Riverpod",
   "telegraf": "Telegraf",
   "firebase": "Firebase",
   "drift": "Drift",
