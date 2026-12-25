@@ -4,7 +4,7 @@ import { projects } from "./projects";
  * Single source of truth for every factual claim on the site.
  *
  * Everything here is taken from material that already existed in this repo:
- *   - public/Boburov_Shukurillo_CV.pdf  (role, location, years, skills, level)
+ *   - cv/build.mjs                      (role, location, years, skills)
  *   - app/data/projects.ts              (products, stacks, outcomes)
  *   - the previous About / Contact / Footer components (education, links)
  *
@@ -17,8 +17,8 @@ export const profile = {
   brand: "Boburov Shukurillo",
   handle: "@boburov",
   role: "Full-Stack Engineer",
-  // CV: "Full-stack developer with around 2 years of hands-on experience"
-  yearsExperience: "2+",
+  // CV: "Full-stack developer with 3 years of experience, including 1 year in mobile"
+  yearsExperience: "3+",
   // CV: "Strong Junior / Mid-Level Developer"
   level: "Strong Junior / Mid-Level",
   location: "Uzbekistan",
@@ -27,7 +27,6 @@ export const profile = {
   availabilityDetail: "Open to remote roles, contract and freelance work",
   avatar: "https://avatars.githubusercontent.com/u/137058543?v=4",
   siteUrl: "https://www.boburov.uz",
-  cv: "/Boburov_Shukurillo_CV.pdf",
 
   headline: "I build web, mobile and backend systems that real businesses run on.",
 
@@ -35,6 +34,15 @@ export const profile = {
   summary:
     "Full-stack developer working across the whole product: interfaces in React and Next.js, APIs and business logic in Node.js and NestJS, relational data in PostgreSQL and Prisma, and cross-platform mobile in Flutter. Most of my work has been production software with paying users — an online course platform, an education-centre ERP, and automation bots.",
 } as const;
+
+/* Role-specific CVs, generated into public/ by cv/build.mjs. */
+export const cvs = [
+  { label: "Full-Stack Developer", note: "React, NestJS, PostgreSQL and Flutter", href: "/Boburov_Shukurillo_CV.pdf" },
+  { label: "Frontend Developer", note: "React, Next.js, TypeScript and Three.js", href: "/Boburov_Shukurillo_Frontend_CV.pdf" },
+  { label: "Backend Developer", note: "Node.js, NestJS, PostgreSQL and Redis", href: "/Boburov_Shukurillo_Backend_CV.pdf" },
+  { label: "Mobile Developer", note: "Flutter for iOS and Android", href: "/Boburov_Shukurillo_Mobile_CV.pdf" },
+  { label: "AI Integration Developer", note: "Python, speech models and LLM features", href: "/Boburov_Shukurillo_AI-Integration_CV.pdf" },
+] as const;
 
 export const contact = {
   email: "info@boburov.uz",
@@ -96,7 +104,7 @@ export type Stat = { value: string; label: string; note: string };
 
 export const stats: Stat[] = [
   {
-    value: "2+",
+    value: "3+",
     label: "Years building software",
     note: "Web, mobile and backend",
   },

@@ -1,9 +1,10 @@
 import Image from "next/image";
-import { Download, Mail, Phone } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 
 import { contact, profile } from "../../data/site";
 import { ThemeToggle } from "../theme/ThemeToggle";
 import { TechGlyph } from "../ui/TechGlyph";
+import { CvPicker } from "./CvPicker";
 
 const links = [
   {
@@ -60,14 +61,7 @@ export function Profile() {
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-2 self-end sm:self-auto">
-          <a
-            href={profile.cv}
-            download
-            className="inline-flex h-8 items-center gap-1.5 rounded-full border border-line-strong px-3 text-[12.5px] font-medium transition-colors hover:border-fg-faint hover:bg-bg-subtle"
-          >
-            <Download size={13} strokeWidth={1.75} aria-hidden="true" />
-            CV
-          </a>
+          <CvPicker />
           <ThemeToggle />
         </div>
       </div>

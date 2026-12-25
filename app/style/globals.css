@@ -283,6 +283,22 @@ nav {
   transform: translateY(1px);
 }
 
+/* CV picker */
+.cv-dialog::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+.cv-dialog[open] {
+  animation: cv-dialog-in 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes cv-dialog-in {
+  from {
+    transform: translateY(8px);
+    opacity: 0.4;
+  }
+}
+
 /* Inline link with an underline that draws in on hover.
    No `color` here — it would override the text-* utility on the element. */
 .link-underline {

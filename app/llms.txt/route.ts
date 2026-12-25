@@ -1,5 +1,5 @@
 import { projects } from "../data/projects";
-import { about, contact, profile } from "../data/site";
+import { about, contact, cvs, profile } from "../data/site";
 
 export const dynamic = "force-static";
 
@@ -17,7 +17,7 @@ export function GET() {
     "",
     `- [Home](${url}/): profile, contact details, skills and projects`,
     `- [Writing](${url}/blog): notes on Next.js, NestJS and full-stack work`,
-    `- [CV (PDF)](${url}${profile.cv})`,
+    ...cvs.map((cv) => `- [CV: ${cv.label} (PDF)](${url}${cv.href}): ${cv.note}`),
     "",
     "## Projects",
     "",
