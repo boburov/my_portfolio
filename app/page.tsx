@@ -1,3 +1,4 @@
+import { Certificates } from "./components/home/Certificates";
 import { GitHubActivity } from "./components/home/GitHubActivity";
 import { Interests } from "./components/home/Interests";
 import { Profile } from "./components/home/Profile";
@@ -60,6 +61,10 @@ export default function Home() {
 
       <Block id="projects" label="Projects" meta={`~/projects · ${projects.length} folders`}>
         <ProjectFolders />
+      </Block>
+
+      <Block id="certificates" label="Certificates">
+        <Certificates />
       </Block>
 
       <Block id="interests" label="Interests">

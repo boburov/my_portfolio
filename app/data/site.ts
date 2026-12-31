@@ -16,7 +16,7 @@ export const profile = {
   shortName: "Boburov",
   brand: "Boburov Shukurillo",
   handle: "@boburov",
-  role: "Full-Stack Engineer",
+  role: "Full-Stack Engineer · CTO at LearnStuff",
   // CV: "Full-stack developer with 3 years of experience, including 1 year in mobile"
   yearsExperience: "3+",
   // CV: "Strong Junior / Mid-Level Developer"
@@ -66,6 +66,15 @@ export const socialProfiles = [
   { label: "Telegram", handle: "@boburov_sh", href: contact.telegramUrl, icon: "telegram" },
   { label: "Chess.com", handle: "boburov", href: contact.chess, icon: "chess" },
   { label: "LinkedIn", handle: "boburovdev", href: contact.linkedin, icon: "linkedin" },
+] as const;
+
+/* Certificates shown on the homepage; the PDFs live in public/certificates/. */
+export const certificates = [
+  {
+    title: "National AI Hackathon: Andijan",
+    note: "Certificate of Appreciation · June 3–6, 2026",
+    href: "/certificates/national-ai-hackathon-andijan-2026.pdf",
+  },
 ] as const;
 
 /* Things I care about outside client work. */
@@ -161,7 +170,7 @@ export type Experience = {
 
 export const experience: Experience[] = [
   {
-    role: "Full-Stack Developer · Team project",
+    role: "CTO & Full-Stack Developer",
     org: "LearnStuff",
     period: "2026",
     location: "Uzbekistan",

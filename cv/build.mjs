@@ -21,7 +21,7 @@ const lc = (bullets) =>
 const bayyina = (bullets) =>
   job("Full-Stack Developer", "Bayyina ERP, education-centre management", "2026", "", bullets);
 const learn = (bullets) =>
-  job("Full-Stack Developer, team project", "LearnStuff, 3D and VR science labs", "2026", "learnstuff.uz", bullets);
+  job("CTO & Full-Stack Developer", "LearnStuff, 3D and VR science labs", "2026", "learnstuff.uz", bullets);
 const coach = (bullets) =>
   job("Backend Developer", "Pronunciation Coach API, open source", "2026", "github.com/boburov", bullets);
 const freelance = (bullets) =>
