@@ -9,7 +9,7 @@ Asosiy format saqlangan: id, slug, title, category, author, client, summary, des
 
 Category namunadagi qiymatlardan foydalanadi: asosan Veb-sayt, mobil uchun Mobil ilova. Botlar va API alohida platforms maydonida aniq ko‘rsatilgan. Desktop ilova yo‘q. Noma’lum muddatlar va tekshirilmagan repo/demo manzillari kiritilmagan. Rosella boti va LC bot/Mini App imkoniyatlari tegishli loyiha ichida yozilgan.
 
-LearnStuff’ning Andijondagi Nation AI xakatonida 1-o‘rin olgani muallif bergan ma’lumotga asoslangan va jamoaviy yutuq sifatida yozilgan. Alango prototip deb belgilangan. Eski DexFilm, PrimePrint, Bayyina va Intela ma’lumotlari mavjud portfolio yozuvlaridan olingan; ularning barcha imkoniyatlari bu ishda qayta sinovdan o‘tkazilmadi.
+LearnStuff’ning Andijondagi National AI xakatonida 1-o‘rin olgani muallif bergan ma’lumotga asoslangan va jamoaviy yutuq sifatida yozilgan. Alango prototip deb belgilangan. Eski DexFilm, PrimePrint, Bayyina va Intela ma’lumotlari mavjud portfolio yozuvlaridan olingan; ularning barcha imkoniyatlari bu ishda qayta sinovdan o‘tkazilmadi.
 
 ## Skrinshotlar manbasi
 

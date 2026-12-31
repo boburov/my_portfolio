@@ -142,7 +142,7 @@ export const about = {
   intro:
     "I'm a full-stack developer from Uzbekistan who builds production software end to end.",
   paragraphs: [
-    "My recent work includes LearnStuff, an Uzbek-language 3D, VR and AI education startup. Our team won first place at the Andijan Nation AI hackathon with it. I also build LC System / Nester for education-centre operations, Rosella Flowers for online bouquet ordering, and a Python pronunciation-scoring service.",
+    "My recent work includes LearnStuff, an Uzbek-language 3D, VR and AI education startup. Our team won first place at the Andijan National AI hackathon with it. I also build LC System / Nester for education-centre operations, Rosella Flowers for online bouquet ordering, and a Python pronunciation-scoring service.",
     "That means the whole stack: the database schema, the API and business logic on top of it, and the interface people actually use. Most of my experience comes from shipping and then maintaining real systems rather than from tutorials. Sevenedu, an online course platform, has been my main engagement for over a year: authentication, payments, video delivery, the quiz engine, the admin panel and the Flutter mobile client. Bayyina ERP put me in charge of a three-role system — admin, teacher, student — covering finance, attendance and reporting for an education centre.",
     "On the frontend I work in React, Next.js and TypeScript, with Tailwind CSS for styling. On the backend it's Node.js and NestJS, PostgreSQL modelled through Prisma, JWT-based authentication and REST APIs. For mobile I use Flutter and Dart, which lets one codebase serve iOS and Android. I deploy on Linux servers and Vercel, with Docker where it earns its place.",
     "The problems I enjoy most are the ones with a measurable answer. On Sevenedu, video delivery through AWS S3 and a CDN pushed the monthly bill from $100 to $500; moving the library to a cheaper provider brought that line to zero and made playback faster for users at the same time. That kind of constraint — cost, latency, a load the current design won't survive — is where I do my best work.",
@@ -177,7 +177,7 @@ export const experience: Experience[] = [
     summary:
       "An Uzbek-language education startup with interactive science models, browser simulations, VR experiences and a contextual AI teacher.",
     highlights: [
-      "Our team won first place at the Andijan Nation AI hackathon with LearnStuff.",
+      "Our team won first place at the Andijan National AI hackathon with LearnStuff.",
       "The platform covers chemistry, biology, physics, electronics and history through interactive learning experiences.",
     ],
     stack: ["React", "TypeScript", "Three.js", "React Three Fiber", "WebXR", "Express"],

@@ -68,11 +68,11 @@ export const projects: Project[] = [
       learnstuffMolecules
     ],
     "projectName": "LearnStuff",
-    "tagline": "3D, VR and AI learning labs — first place at the Andijan Nation AI hackathon",
+    "tagline": "3D, VR and AI learning labs — first place at the Andijan National AI hackathon",
     "seoTitle": "LearnStuff: 3D, VR and AI Learning Labs | Case Study",
     "problem": "Textbook diagrams make it hard for students to explore a molecule, experiment with a scientific model or see how a system behaves.",
-    "description": "An Uzbek-language education startup with interactive 3D models, science simulations, VR support and a contextual AI teacher. Our team won first place at the Andijan Nation AI hackathon with LearnStuff.",
-    "longDescription": "LearnStuff turns lessons in chemistry, biology, physics, electronics and history into interactive experiences in the browser. Students inspect 3D models, change simulation parameters and ask a contextual AI teacher for an explanation in Uzbek. The project also includes VR and WebXR experiences. Our team took first place at the Andijan Nation AI hackathon with this startup.",
+    "description": "An Uzbek-language education startup with interactive 3D models, science simulations, VR support and a contextual AI teacher. Our team won first place at the Andijan National AI hackathon with LearnStuff.",
+    "longDescription": "LearnStuff turns lessons in chemistry, biology, physics, electronics and history into interactive experiences in the browser. Students inspect 3D models, change simulation parameters and ask a contextual AI teacher for an explanation in Uzbek. The project also includes VR and WebXR experiences. Our team took first place at the Andijan National AI hackathon with this startup.",
     "role": "CTO & Full-Stack Developer",
     "year": "2026",
     "status": "Live",
@@ -91,7 +91,7 @@ export const projects: Project[] = [
     ],
     "results": [
       {
-        "label": "Andijan Nation AI hackathon · Team award",
+        "label": "Andijan National AI hackathon · Team award",
         "value": "1st place"
       },
       {

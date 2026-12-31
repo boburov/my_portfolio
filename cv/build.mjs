@@ -33,7 +33,7 @@ const B = {
   sevenPay: "Integrated Click and Payme payments, JWT authentication with refresh tokens, and a quiz engine with automatic grading.",
   sevenRedis: "Added Redis caching for 1k+ active users and Redis pub/sub for real-time notifications.",
   sevenApi: "Designed one NestJS API that serves the web, iOS and Android clients.",
-  hack: "Won first place at the Andijan Nation AI hackathon as a team.",
+  hack: "Won first place at the Andijan National AI hackathon as a team.",
   dex: "DexFilm: a Telegram film bot with 2k+ users, search, subscription-based access and an admin panel.",
   prime: "PrimePrint: a book-printing site with a live price calculator that sends finished orders to the owner on Telegram.",
 };

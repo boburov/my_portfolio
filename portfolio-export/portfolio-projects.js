@@ -19,8 +19,8 @@ export const projects = [
       "image": "https://avatars.githubusercontent.com/u/137058543?v=4"
     },
     "client": "Startup · Jamoaviy loyiha",
-    "summary": "Fanlarni 3D modellar, interaktiv tajribalar, VR va AI o‘qituvchi yordamida o‘rgatuvchi startup. Jamoamiz ushbu loyiha bilan Andijondagi Nation AI xakatonida 1-o‘rinni olgan.",
-    "description": "LearnStuff kimyo, biologiya, fizika, elektronika va tarixni brauzerda amaliy o‘rganishga yordam beradi. O‘quvchi 3D modelni aylantiradi, tajriba parametrlarini o‘zgartiradi va mavzuni biladigan AI o‘qituvchidan o‘zbek tilida izoh oladi. Platformada VR va WebXR imkoniyatlari ham mavjud. Ushbu startup bilan jamoamiz Andijondagi Nation AI xakatonida 1-o‘rinni egallagan.",
+    "summary": "Fanlarni 3D modellar, interaktiv tajribalar, VR va AI o‘qituvchi yordamida o‘rgatuvchi startup. Jamoamiz ushbu loyiha bilan Andijondagi National AI xakatonida 1-o‘rinni olgan.",
+    "description": "LearnStuff kimyo, biologiya, fizika, elektronika va tarixni brauzerda amaliy o‘rganishga yordam beradi. O‘quvchi 3D modelni aylantiradi, tajriba parametrlarini o‘zgartiradi va mavzuni biladigan AI o‘qituvchidan o‘zbek tilida izoh oladi. Platformada VR va WebXR imkoniyatlari ham mavjud. Ushbu startup bilan jamoamiz Andijondagi National AI xakatonida 1-o‘rinni egallagan.",
     "features": [
       "5 ta fan yo‘nalishi",
       "Aylantirish va yaqinlashtirish mumkin bo‘lgan 3D modellar",
@@ -49,7 +49,7 @@ export const projects = [
     ],
     "status": "Ishlamoqda",
     "awards": [
-      "Andijon Nation AI xakatoni — 1-o‘rin (jamoaviy yutuq)"
+      "Andijon National AI xakatoni — 1-o‘rin (jamoaviy yutuq)"
     ],
     "cover": "app/assets/projects/learnstuff/learnstuff-home.jpg",
     "images": [
